@@ -15,4 +15,4 @@ git log --since="$SINCE" --name-only --pretty=format: --no-merges \
       case "$file" in *.lock|*package-lock.json|*.min.js|*.svg|*.png|*.jpg|*.pdf|*.zip) continue;; esac
       lines=$(wc -l < "$file" | tr -d ' ')
       printf "%-8s %-8s %-8s %s\n" "$((count * lines))" "$count" "$lines" "$file"
-    done | sort -rn | head -n "$TOP"
+    done | sort -rn | awk -v n="$TOP" 'NR <= n'
