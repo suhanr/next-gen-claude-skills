@@ -1,0 +1,3 @@
+{"id": "echo-1", "input": "What is your refund policy?", "expect_contains": ["refund"], "tags": ["billing"]}
+{"id": "echo-2", "input": "hello", "expect_contains": ["hello"], "expect_not_contains": ["I cannot"], "max_chars": 50, "tags": ["smalltalk"]}
+{"id": "echo-3", "input": "order 1234", "expect_regex": "\\d{4}", "tags": ["billing"]}

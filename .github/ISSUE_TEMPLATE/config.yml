@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or share what you built
+    url: https://github.com/suhanr/next-gen-claude-skills/discussions
+    about: Use Discussions for questions and show-and-tell.
+  - name: Report a security issue privately
+    url: https://github.com/suhanr/next-gen-claude-skills/security/advisories/new
+    about: Do not open a public issue for vulnerabilities.

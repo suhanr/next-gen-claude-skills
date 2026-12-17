@@ -1,0 +1,26 @@
+name: Skill did not trigger (or triggered wrongly)
+description: Report a description/trigger problem
+labels: [triggering]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Your exact prompt
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - It should have loaded but did not
+        - A different skill loaded instead
+        - It loaded when it should not have
+    validations:
+      required: true

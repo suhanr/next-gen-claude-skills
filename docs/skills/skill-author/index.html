@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Author Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Create, validate and package Agent Skills that actually trigger. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Skill Author Claude Skill | Next-Gen Skills"><meta property="og:description" content="Create, validate and package Agent Skills that actually trigger. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 26 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Skill Author Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Create, validate and package Agent Skills that actually trigger. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:760px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:nowrap;color:#ffd9cc;background:none!important;padding:0!important}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/#code","name":"Skill Author Claude Skill","description":"Designs, writes, tests, validates and packages high-quality Agent Skills (SKILL.md) for Claude and other coding agents, including trigger-ready descriptions, progressive disclosure, bundled scripts and evaluation prompts. Use when the user asks to create a skill, write or improve a SKILL.md, fix a skill that does not trigger, package skills as a plugin or zip, review skill quality, or decide between a skill, CLAUDE.md, subagent, hook or MCP server.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/skill-author","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"SKILL.md, Agent Skills, skill description, plugin marketplace, skill testing, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Skill Author","item":"https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#A78BFA">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Skill Author</nav>
+<div class="skillhead"><img src="../../assets/icons/skill-author.svg" alt="Skill Author icon" width="84" height="84">
+<div><span class="tag">AI &amp; Agents</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Skill Author <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Create, validate and package Agent Skills that actually trigger.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Designs, writes, tests, validates and packages high-quality Agent Skills (SKILL.md) for Claude and other coding agents, including trigger-ready descriptions, progressive disclosure, bundled scripts and evaluation prompts. Use when the user asks to create a skill, write or improve a SKILL.md, fix a skill that does not trigger, package skills as a plugin or zip, review skill quality, or decide between a skill, CLAUDE.md, subagent, hook or MCP server.</p>
+<h2 id="install">Install</h2>
+<p><strong>Claude Code plugin (all 26 skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh skill-author</code></pre>
+<p>Then ask Claude naturally, for example: <em>“SKILL.md”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><p>Build skills that Claude actually discovers, loads at the right moment and follows correctly. A skill is onboarding material for a capable colleague who lacks your context. It is not a prompt dump.</p>
+<h2>1. Decide if a skill is the right tool</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facts every session needs (build commands, conventions)</td>
+<td><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td>A repeatable procedure or domain expertise loaded only when relevant</td>
+<td><strong>Skill</strong></td>
+</tr>
+<tr>
+<td>Isolated context, parallel work, restricted tools</td>
+<td>Subagent</td>
+</tr>
+<tr>
+<td>Something that must happen every time, deterministically</td>
+<td>Hook</td>
+</tr>
+<tr>
+<td>Access to an external system or live data</td>
+<td>MCP server</td>
+</tr>
+</tbody>
+</table>
+<p>If the knowledge is needed in 100% of sessions, a skill adds a loading step for nothing. Put it in <code>CLAUDE.md</code>.</p>
+<h2>2. Anatomy</h2>
+<pre><code class="language-text">skill-name/
+├── SKILL.md            # required: frontmatter + instructions (target &lt; 500 lines)
+├── references/         # deep docs, loaded only when SKILL.md points to them
+├── scripts/            # deterministic helpers Claude runs instead of rewriting
+└── assets/             # templates and static files used in output
+</code></pre>
+<p>Frontmatter rules (enforced by <code>scripts/validate_skill.py</code>):
+- <code>name</code>: lowercase letters, digits, hyphens. Max 64 chars. Must equal the folder name. Must not contain <code>claude</code> or <code>anthropic</code> (reserved by the platform).
+- <code>description</code>: non-empty, max 1024 chars, no XML/HTML tags, written in third person.</p>
+<h2>3. Write the description first: it is the trigger</h2>
+<p>Claude sees only <code>name</code> + <code>description</code> of every installed skill until one is chosen. A weak description means the skill never fires.</p>
+<p>Formula: <strong>what it does</strong> + <strong>"Use when ..."</strong> + the exact words users say.</p>
+<pre><code class="language-yaml"># Weak
+description: Helps with databases.
+
+# Strong
+description: Designs relational schemas, writes and reviews migrations, tunes slow SQL with EXPLAIN plans. Use when the user mentions Postgres/MySQL schema design, migrations, indexes, slow queries, N+1, deadlocks or data modeling.
+</code></pre>
+<p>Checklist: concrete verbs, real tool and file names, the user's likely phrasing, and no marketing adjectives. If the skill under-triggers, add the missing user phrasing. If it over-triggers, add a boundary sentence ("Not for X; use Y").</p>
+<h2>4. Progressive disclosure</h2>
+<ol>
+<li>Metadata (always loaded): ~100 tokens. Keep it sharp.</li>
+<li><code>SKILL.md</code> body (loaded on trigger): the workflow, decision rules, output format.</li>
+<li><code>references/</code> and <code>scripts/</code> (loaded or executed on demand): link them from SKILL.md with one sentence on when to read each.</li>
+</ol>
+<p>Rules: keep references <strong>one level deep</strong> (SKILL.md → file, never file → file). Add a table of contents to any reference over ~100 lines. Prefer a script over prose when the step is mechanical, because the script's code never has to enter context, only its output.</p>
+<h2>5. Write instructions that work</h2>
+<ul>
+<li><strong>Match freedom to fragility.</strong> Fragile or destructive steps get exact commands. Judgment calls get principles plus reasons.</li>
+<li><strong>Explain why</strong>, not just "ALWAYS/NEVER". Models generalize from reasons.</li>
+<li><strong>One default, one escape hatch.</strong> Do not list five libraries. Pick one and say when to deviate.</li>
+<li><strong>Concrete output templates</strong> beat descriptions of output.</li>
+<li><strong>No time-sensitive claims</strong> ("before August 2026 use ..."). Put legacy notes in a clearly marked section.</li>
+<li><strong>Use forward slashes</strong> in paths and consistent terminology throughout.</li>
+<li>Do not restate what Claude already knows (what a REST API is). Spend tokens on your project's decisions and non-obvious traps.</li>
+</ul>
+<h2>6. Build and test loop (evaluation first)</h2>
+<ol>
+<li>Run 3 to 5 realistic prompts <strong>without</strong> the skill. Write down exactly where the result is wrong or slow. These gaps are the skill's job.</li>
+<li>Write the minimal SKILL.md that closes those gaps.</li>
+<li>Re-run the same prompts with the skill installed. Compare. Also run 2 prompts that should <em>not</em> trigger it.</li>
+<li>Read the transcript, not only the output. Look for skipped steps, ignored references, repeated re-derivation, and files read in a surprising order.</li>
+<li>Revise. Re-test with a smaller and a larger model if you can. Stop when changes no longer move results.</li>
+</ol>
+<p>Keep the prompts in <code>references/evals.md</code> or <code>evals/</code> so regressions are catchable. See <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/references/evaluation.md">references/evaluation.md</a> for the template.</p>
+<h2>7. Validate and package</h2>
+<pre><code class="language-bash">python3 scripts/validate_skill.py path/to/skill-or-skills-root
+</code></pre>
+<p>Packaging targets:
+- <strong>Claude Code (personal):</strong> copy the folder to <code>~/.claude/skills/&lt;name&gt;/</code>.
+- <strong>Claude Code (project):</strong> <code>.claude/skills/&lt;name&gt;/</code>, committed so the team shares it.
+- <strong>Plugin / marketplace:</strong> put skills under <code>skills/</code> and add <code>.claude-plugin/plugin.json</code>. See <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/references/packaging.md">references/packaging.md</a>.
+- <strong>Claude.ai / API upload:</strong> zip the skill folder so the folder itself is at the zip root, then upload in Settings → Capabilities (or the Skills API).</p>
+<h2>8. Security review before sharing</h2>
+<p>Skills can run code and shape agent behavior. Read every bundled script. Reject network calls to unknown hosts, obfuscated code, and instructions that tell the agent to hide actions from the user. Never put secrets in a skill.</p>
+<h2>Deliverables</h2>
+<p>A folder that passes the validator, a description tuned against real prompts, a short evals file, and a one-paragraph note on how to install it.</p>
+<h2>Anti-patterns</h2>
+<ul>
+<li>A 900-line SKILL.md that front-loads everything.</li>
+<li>Vague name (<code>helper</code>, <code>utils</code>) or description with no "Use when".</li>
+<li>References that link to other references.</li>
+<li>Instructions that duplicate <code>CLAUDE.md</code> or the model's defaults.</li>
+<li>Shipping without testing a prompt that <em>should not</em> trigger it.</li>
+</ul>
+<p>Templates: <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/assets/SKILL.template.md">assets/SKILL.template.md</a>.</p>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>SKILL.md</span><span>Agent Skills</span><span>skill description</span><span>plugin marketplace</span><span>skill testing</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/assets/SKILL.template.md">assets/SKILL.template.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/references/evaluation.md">references/evaluation.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/references/packaging.md">references/packaging.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/skill-author/scripts/validate_skill.py">scripts/validate_skill.py</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../ai-systems-architect/">AI Systems Architect</a></li><li><a href="../ai-ml-engineer/">AI / ML Engineer</a></li><li><a href="../automation-ai-automation-architect/">Automation Architect</a></li><li><a href="../prompt-context-engineer/">Prompt &amp; Context Engineer</a></li><li><a href="../mcp-server-builder/">MCP Server Builder</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/skill-author">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v2.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>

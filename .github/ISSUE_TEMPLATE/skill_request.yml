@@ -1,0 +1,23 @@
+name: Skill request
+description: Suggest a new skill or an improvement to an existing one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What should Claude be able to do better?
+      description: Describe the task and where Claude currently falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Example prompts
+      description: 2 to 3 things you would actually type.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: Authoritative sources
+      description: Docs, standards or repos the skill should be based on.

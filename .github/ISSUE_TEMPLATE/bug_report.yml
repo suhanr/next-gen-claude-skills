@@ -1,0 +1,30 @@
+name: Bug report
+description: A skill gives wrong guidance, a script fails, or a link/build is broken
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or file
+      placeholder: "skills/mcp-server-builder"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Expected vs actual behavior. Paste exact errors.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The prompt you gave Claude, or the command you ran.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Claude Code 2.x, macOS 15, Python 3.12"

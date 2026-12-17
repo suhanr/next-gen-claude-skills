@@ -1,0 +1,55 @@
+# Next-Gen Claude Skills
+
+> 26 free, MIT-licensed Agent Skills (SKILL.md) for Claude Code, Claude.ai and the Claude API: full-stack engineering, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.
+
+Install in Claude Code: `/plugin marketplace add suhanr/next-gen-claude-skills` then `/plugin install next-gen-skills@next-gen-skills`.
+
+## Build
+
+- [Full-Stack Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/next-gen-full-stack-engineer/): Build, test, deploy and run complete web apps and APIs end to end.
+- [Product Engineer (0→1)](https://suhanr.github.io/next-gen-claude-skills/skills/product-engineer-zero-to-one-builder/): Turn ambiguous ideas into a validated, shippable MVP fast.
+- [Mobile App Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/mobile-app-engineer/): Ship Android, iOS and cross-platform apps with offline-first quality.
+- [Game Developer](https://suhanr.github.io/next-gen-claude-skills/skills/game-developer/): Gameplay, systems, networking, graphics and performance for shipped games.
+- [API Design Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/api-design-engineer/): Consistent, evolvable REST/OpenAPI contracts with errors, paging and idempotency.
+
+## AI & Agents
+
+- [AI Systems Architect](https://suhanr.github.io/next-gen-claude-skills/skills/ai-systems-architect/): Design agents, RAG, tool orchestration and evaluation architecture.
+- [AI / ML Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/ai-ml-engineer/): Train, fine-tune, evaluate and serve ML and LLM systems reliably.
+- [Automation Architect](https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/): Reliable workflows that mix APIs, events, agents and human approval.
+- [Prompt & Context Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/prompt-context-engineer/): Write, test and cache prompts; engineer context with real eval harnesses.
+- [MCP Server Builder](https://suhanr.github.io/next-gen-claude-skills/skills/mcp-server-builder/): Build, test and secure Model Context Protocol servers in TypeScript or Python.
+- [Skill Author](https://suhanr.github.io/next-gen-claude-skills/skills/skill-author/): Create, validate and package Agent Skills that actually trigger.
+- [Coding Agent Configurator](https://suhanr.github.io/next-gen-claude-skills/skills/coding-agent-configurator/): CLAUDE.md, permissions, hooks and subagents that make agents behave.
+
+## Architecture & Data
+
+- [Software / System Architect](https://suhanr.github.io/next-gen-claude-skills/skills/software-system-architect/): Scalable architectures with explicit trade-offs and evolution paths.
+- [Database & Data Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/database-data-engineer/): Schemas, migrations, query tuning and reliable analytical pipelines.
+- [Data Analyst & Research Scientist](https://suhanr.github.io/next-gen-claude-skills/skills/data-analyst-research-scientist/): Reproducible analysis, sound statistics and decision-ready reports.
+
+## Ship & Secure
+
+- [DevOps, Cloud & SRE](https://suhanr.github.io/next-gen-claude-skills/skills/devops-cloud-sre-engineer/): CI/CD, infrastructure as code, observability and incident response.
+- [Cybersecurity Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/cybersecurity-engineer/): Threat modeling, secure design, hardening and supply-chain security.
+- [Performance Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/performance-engineer/): Profile first, then fix latency, throughput and memory with evidence.
+
+## Quality & Craft
+
+- [QA & Test Automation](https://suhanr.github.io/next-gen-claude-skills/skills/qa-test-automation-engineer/): Risk-based test strategy, E2E automation and regression prevention.
+- [Systematic Debugger](https://suhanr.github.io/next-gen-claude-skills/skills/systematic-debugger/): Reproduce, bisect and prove the root cause before any fix.
+- [Legacy Modernization](https://suhanr.github.io/next-gen-claude-skills/skills/legacy-modernization-engineer/): Refactor and migrate safely with characterization tests and strangler fig.
+- [Git, Code Review & Eng Management](https://suhanr.github.io/next-gen-claude-skills/skills/git-code-review-engineering-manager/): Review discipline, version-control hygiene and sustainable delivery.
+
+## Design & Growth
+
+- [UI / UX Design Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/ui-ux-design-engineer/): Accessible, responsive interfaces where design systems meet production code.
+- [Technical Writer](https://suhanr.github.io/next-gen-claude-skills/skills/technical-writer-documentation-engineer/): Task-oriented developer docs, API references and troubleshooting guides.
+- [SEO & GEO Specialist](https://suhanr.github.io/next-gen-claude-skills/skills/seo-geo-specialist/): Technical SEO, structured data and AI-answer visibility, with an audit script.
+- [Open Source Maintainer](https://suhanr.github.io/next-gen-claude-skills/skills/open-source-maintainer/): Launch and grow healthy public repos: README, community files, releases.
+
+## Project
+
+- [Repository](https://github.com/suhanr/next-gen-claude-skills): source, issues and releases
+- [Contributing](https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md): how to add or improve a skill
+- [License](https://github.com/suhanr/next-gen-claude-skills/blob/main/LICENSE): MIT

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# AI search and assistants are welcome to read and cite this project.
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://suhanr.github.io/next-gen-claude-skills/sitemap.xml

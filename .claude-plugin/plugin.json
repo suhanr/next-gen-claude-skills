@@ -1,0 +1,26 @@
+{
+  "name": "next-gen-skills",
+  "description": "26 production-grade Agent Skills for Claude: full-stack, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Suhanur Rahman",
+    "url": "https://github.com/suhanr"
+  },
+  "homepage": "https://suhanr.github.io/next-gen-claude-skills/",
+  "repository": "https://github.com/suhanr/next-gen-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-skills",
+    "agent-skills",
+    "skills",
+    "ai-agents",
+    "mcp",
+    "prompt-engineering",
+    "full-stack",
+    "devops",
+    "security",
+    "seo"
+  ]
+}
