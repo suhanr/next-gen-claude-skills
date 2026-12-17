@@ -4,12 +4,12 @@
     "name": "Suhanur Rahman",
     "url": "https://github.com/suhanr"
   },
-  "description": "Open-source Agent Skills for Claude Code and Claude.ai.",
+  "description": "43 original Agent Skills plus 20 bundled open-source plugins for Claude Code and Claude.ai.",
   "plugins": [
     {
       "name": "next-gen-skills",
-      "description": "26 production-grade Agent Skills for Claude: full-stack, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.",
-      "version": "2.0.0",
+      "description": "43 production-grade Agent Skills for Claude: engineering, AI agents, MCP, security, DevOps, research, data, education, business, video, motion graphics, design and web.",
+      "version": "3.0.0",
       "author": {
         "name": "Suhanur Rahman",
         "url": "https://github.com/suhanr"
@@ -29,10 +29,234 @@
         "full-stack",
         "devops",
         "security",
-        "seo"
+        "seo",
+        "research",
+        "data",
+        "video",
+        "education",
+        "business"
       ],
       "source": "./",
       "category": "development"
+    },
+    {
+      "name": "superpowers",
+      "source": "./third-party/superpowers",
+      "version": "7.1.0",
+      "description": "TDD, systematic debugging, planning, code review, git worktrees and subagent-driven development. (bundled, unmodified; MIT, by Jesse Vincent)",
+      "license": "MIT",
+      "author": {
+        "name": "Jesse Vincent"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "frontend-design",
+      "source": "./third-party/frontend-design",
+      "version": "1.1.1",
+      "description": "Distinctive, production-grade frontend interfaces that avoid generic AI aesthetics. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "design-skills",
+      "source": "./third-party/design-skills",
+      "version": "1.0.0",
+      "description": "UX research, design systems, accessibility audit, critique, journey mapping, interaction design and UX writing. (bundled, unmodified; MIT, by Carlos Cuellar)",
+      "license": "MIT",
+      "author": {
+        "name": "Carlos Cuellar"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "modern-web-guidance",
+      "source": "./third-party/modern-web-guidance",
+      "version": "0.0.194",
+      "description": "Current web-platform best practices and Chrome Extension (Manifest V3) guidance. (bundled, unmodified; Apache-2.0, by Google Chrome)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Google Chrome"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "seo-audit",
+      "source": "./third-party/seo-audit",
+      "version": "0.1.30",
+      "description": "Site, page and code-level SEO audits, fix plans and Search Console review. (bundled, unmodified; MIT, by Sergey Skripko)",
+      "license": "MIT",
+      "author": {
+        "name": "Sergey Skripko"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "skill-creator",
+      "source": "./third-party/skill-creator",
+      "description": "Create, evaluate and iteratively improve Agent Skills. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "humanizer",
+      "source": "./third-party/humanizer",
+      "version": "3.1.0",
+      "description": "Rewrite AI-sounding text so it reads like a person wrote it. (bundled, unmodified; MIT, by blader)",
+      "license": "MIT",
+      "author": {
+        "name": "blader"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "unslop",
+      "source": "./third-party/unslop",
+      "version": "1.8.4",
+      "description": "Writing guardrail against AI slop in English and German. (bundled, unmodified; MIT, by Jean-Luc Winkler)",
+      "license": "MIT",
+      "author": {
+        "name": "Jean-Luc Winkler"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "image-generation",
+      "source": "./third-party/image-generation",
+      "version": "1.0.0",
+      "description": "Prompting best practices for any text-to-image model. (bundled, unmodified; MIT, by Ahmed Raza)",
+      "license": "MIT",
+      "author": {
+        "name": "Ahmed Raza"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "motion-reel",
+      "source": "./third-party/motion-reel",
+      "version": "1.3.0",
+      "description": "Product and showreel motion videos rendered from code. (bundled, unmodified; MIT, by Aries Spring)",
+      "license": "MIT",
+      "author": {
+        "name": "Aries Spring"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "watch-video",
+      "source": "./third-party/watch-video",
+      "version": "1.0.0",
+      "description": "Let Claude watch a video (local file or URL) via frames and transcript. (bundled, unmodified; MIT, by Marcin Sufa)",
+      "license": "MIT",
+      "author": {
+        "name": "Marcin Sufa"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "data",
+      "source": "./third-party/data",
+      "version": "1.1.0",
+      "description": "SQL, exploration, statistics, visualization, dashboards and validation. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "bio-research",
+      "source": "./third-party/bio-research",
+      "version": "1.2.0",
+      "description": "Life-science research workflows: single-cell QC, Nextflow, scvi-tools, problem selection. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "finance",
+      "source": "./third-party/finance",
+      "version": "1.3.0",
+      "description": "Financial statements, close management, reconciliation, variance and SOX testing. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "marketing",
+      "source": "./third-party/marketing",
+      "version": "1.2.0",
+      "description": "Campaign plans, content, email sequences, brand review and performance reports. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "product-management",
+      "source": "./third-party/product-management",
+      "version": "1.2.0",
+      "description": "Specs and PRDs, roadmaps, sprint planning, research synthesis and metrics review. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "sales",
+      "source": "./third-party/sales",
+      "version": "2.1.0",
+      "description": "Account research, call prep, pipeline and forecast reviews, outreach and deal management. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "legal",
+      "source": "./third-party/legal",
+      "version": "1.3.0",
+      "description": "Contract review, NDA triage, compliance checks and legal risk assessment (not legal advice). (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "productivity",
+      "source": "./third-party/productivity",
+      "version": "1.3.1",
+      "description": "Task management and workplace memory. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
+    },
+    {
+      "name": "pdf-viewer",
+      "source": "./third-party/pdf-viewer",
+      "version": "0.2.0",
+      "description": "Interactive PDF viewing, annotation, form filling and signing. (bundled, unmodified; Apache-2.0, by Anthropic)",
+      "license": "Apache-2.0",
+      "author": {
+        "name": "Anthropic"
+      },
+      "category": "productivity"
     }
   ]
 }

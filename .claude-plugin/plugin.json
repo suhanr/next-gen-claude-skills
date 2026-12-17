@@ -1,7 +1,7 @@
 {
   "name": "next-gen-skills",
-  "description": "26 production-grade Agent Skills for Claude: full-stack, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.",
-  "version": "2.0.0",
+  "description": "43 production-grade Agent Skills for Claude: engineering, AI agents, MCP, security, DevOps, research, data, education, business, video, motion graphics, design and web.",
+  "version": "3.0.0",
   "author": {
     "name": "Suhanur Rahman",
     "url": "https://github.com/suhanr"
@@ -21,6 +21,11 @@
     "full-stack",
     "devops",
     "security",
-    "seo"
+    "seo",
+    "research",
+    "data",
+    "video",
+    "education",
+    "business"
   ]
 }

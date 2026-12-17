@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/suhanr/next-gen-claude-skills"
 url: "https://suhanr.github.io/next-gen-claude-skills/"
 license: MIT
-version: 2.0.0
+version: 3.0.0
 date-released: 2026-12-17
 keywords: [claude, claude-code, agent-skills, ai-agents, mcp, prompt-engineering]
 abstract: "26 free, open-source Agent Skills (SKILL.md) for Claude Code, Claude.ai and the Claude API."

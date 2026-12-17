@@ -61,20 +61,18 @@ def _tile(slug: str, size: int) -> str:
     return f'<div class="t" style="width:{size}px;height:{size}px">{icon_svg(slug, size)}</div>'
 
 
-def banner_html(width: int, height: int, count: int, social: bool = False) -> str:
+def banner_html(width: int, height: int, count: int, social: bool = False, tp: int = 0) -> str:
     slugs = list(SKILLS)
-    per_row = 13
-    tile = 62 if not social else 70
-    gap = 14
+    per_row = 15
+    tile = 58 if not social else 62
+    gap = 12
     rows = [slugs[i:i + per_row] for i in range(0, len(slugs), per_row)]
     wall = "".join(
         f'<div class="row">{"".join(_tile(s, tile) for s in r)}</div>' for r in rows
     )
     title_size = 86 if not social else 100
     pad = 76
-    chips = "".join(
-        f'<span class="chip"><i style="background:{c[1]}"></i>{c[0]}</span>' for c in CATEGORIES.values()
-    )
+    chips = ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}
 .wrap{{padding:{pad - 20 if not social else 64}px {pad}px 0}}
 .top{{display:flex;align-items:center;gap:32px}}
@@ -96,11 +94,11 @@ h1 span{{background:linear-gradient(90deg,#FF9F7E,#F2775A 45%,#C4A8FF);-webkit-b
 </style></head><body style="width:{width}px;height:{height}px">
 <div class="bg"></div><div class="grid"></div>
 <div class="wrap">
- <div class="foot">MIT · Open source · {count} skills</div>
+ <div class="foot">Open source · {count} skills · {len(CATEGORIES)} domains</div>
  <div class="top"><div class="logo">{logo_svg()}</div>
   <div><div class="eyebrow">Agent Skills for Claude Code &amp; Claude.ai</div>
   <h1>Next-Gen <span>Claude Skills</span></h1></div></div>
- <p class="sub"><b>{count} production-grade skills</b> that turn Claude into a full engineering team: from idea and architecture to code, security, deployment and growth.</p>
+ <p class="sub"><b>{count} production-grade skills</b> plus {tp} bundled open-source plugins: engineering, research, data, education, business, video, motion graphics and web. One command installs it all.</p>
  <div class="chips">{chips}</div>
  <div class="wall">{wall}</div>
 </div></body></html>"""
@@ -125,7 +123,7 @@ body{{overflow:visible}}
 h2{{font-size:46px;font-weight:800;letter-spacing:-.03em}}
 h2 span{{color:{CORAL}}}
 .head p{{font-size:20px;color:#BDB6AA;max-width:560px;text-align:right}}
-.cols{{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:start}}
+.cols{{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 20px;align-items:start}}
 section header{{border-top:4px solid;padding:14px 4px 16px}}
 section h3{{font-size:20px;font-weight:800;letter-spacing:-.01em}}
 section header p{{font-size:13.5px;color:#A8A096;margin-top:4px;line-height:1.35;min-height:36px}}
@@ -138,6 +136,6 @@ section header p{{font-size:13.5px;color:#A8A096;margin-top:4px;line-height:1.35
 <div class="bg"></div><div class="grid"></div>
 <div class="wrap">
  <div class="head"><h2>The <span>{len(SKILLS)}-skill</span> map</h2>
- <p>Pick one role for a focused task, or chain several to take a product from idea to production.</p></div>
+ <p>Pick one role for a focused task, or chain several to take an idea all the way to production.</p></div>
  <div class="cols">{"".join(cols)}</div>
 </div></body></html>"""

@@ -1,8 +1,8 @@
 # Next-Gen Claude Skills
 
-> 26 free, MIT-licensed Agent Skills (SKILL.md) for Claude Code, Claude.ai and the Claude API: full-stack engineering, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.
+> 43 free, MIT-licensed Agent Skills (SKILL.md) for Claude Code, Claude.ai and the Claude API: engineering, AI agents, MCP servers, security, DevOps, research, data, education, business, video editing, motion graphics, design and web.
 
-Install in Claude Code: `/plugin marketplace add suhanr/next-gen-claude-skills` then `/plugin install next-gen-skills@next-gen-skills`.
+One-line install: `curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash`. Or in Claude Code: `/plugin marketplace add suhanr/next-gen-claude-skills` then `/plugin install next-gen-skills@next-gen-skills`.
 
 ## Build
 
@@ -27,6 +27,8 @@ Install in Claude Code: `/plugin marketplace add suhanr/next-gen-claude-skills` 
 - [Software / System Architect](https://suhanr.github.io/next-gen-claude-skills/skills/software-system-architect/): Scalable architectures with explicit trade-offs and evolution paths.
 - [Database & Data Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/database-data-engineer/): Schemas, migrations, query tuning and reliable analytical pipelines.
 - [Data Analyst & Research Scientist](https://suhanr.github.io/next-gen-claude-skills/skills/data-analyst-research-scientist/): Reproducible analysis, sound statistics and decision-ready reports.
+- [Data Wrangling & Profiling](https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/): Profile, clean and validate messy datasets with a stdlib CSV profiler.
+- [Data Visualization Designer](https://suhanr.github.io/next-gen-claude-skills/skills/data-visualization-designer/): Honest, accessible charts, with a CSV-to-SVG chart generator.
 
 ## Ship & Secure
 
@@ -41,12 +43,59 @@ Install in Claude Code: `/plugin marketplace add suhanr/next-gen-claude-skills` 
 - [Legacy Modernization](https://suhanr.github.io/next-gen-claude-skills/skills/legacy-modernization-engineer/): Refactor and migrate safely with characterization tests and strangler fig.
 - [Git, Code Review & Eng Management](https://suhanr.github.io/next-gen-claude-skills/skills/git-code-review-engineering-manager/): Review discipline, version-control hygiene and sustainable delivery.
 
-## Design & Growth
+## Web, Design & Growth
 
 - [UI / UX Design Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/ui-ux-design-engineer/): Accessible, responsive interfaces where design systems meet production code.
 - [Technical Writer](https://suhanr.github.io/next-gen-claude-skills/skills/technical-writer-documentation-engineer/): Task-oriented developer docs, API references and troubleshooting guides.
 - [SEO & GEO Specialist](https://suhanr.github.io/next-gen-claude-skills/skills/seo-geo-specialist/): Technical SEO, structured data and AI-answer visibility, with an audit script.
 - [Open Source Maintainer](https://suhanr.github.io/next-gen-claude-skills/skills/open-source-maintainer/): Launch and grow healthy public repos: README, community files, releases.
+- [Web Accessibility Auditor](https://suhanr.github.io/next-gen-claude-skills/skills/web-accessibility-auditor/): WCAG 2.2 AA audits with a contrast checker and prioritized fixes.
+- [Landing Page Conversion Designer](https://suhanr.github.io/next-gen-claude-skills/skills/landing-page-conversion-designer/): Messaging, structure and CRO experiments for pages that convert.
+- [Localization & i18n Engineer](https://suhanr.github.io/next-gen-claude-skills/skills/localization-i18n-engineer/): Internationalize apps with ICU messages, RTL, locales and a key-checker script.
+
+## Research & Education
+
+- [Deep Research Analyst](https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/): Multi-source research with source grading, citations and honest confidence.
+- [Academic Writing Scholar](https://suhanr.github.io/next-gen-claude-skills/skills/academic-writing-scholar/): Structure papers, theses and grants; argue clearly and cite correctly.
+- [Curriculum & Lesson Designer](https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/): Backward-designed courses, lesson plans, rubrics and assessments.
+- [Learning Coach & Tutor](https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/): Socratic tutoring, study plans and spaced practice that build real understanding.
+
+## Business & Finance
+
+- [Business Strategy Analyst](https://suhanr.github.io/next-gen-claude-skills/skills/business-strategy-analyst/): Market sizing, competitor analysis, positioning, go-to-market and OKRs.
+- [Startup Finance Modeler](https://suhanr.github.io/next-gen-claude-skills/skills/startup-finance-modeler/): Unit economics, runway and scenarios with a verified calculator script.
+- [Pitch & Proposal Writer](https://suhanr.github.io/next-gen-claude-skills/skills/pitch-proposal-writer/): Investor decks, proposals, one-pagers and outreach that persuade with proof.
+
+## Video, Motion & Graphics
+
+- [Video Editing with FFmpeg](https://suhanr.github.io/next-gen-claude-skills/skills/video-editing-ffmpeg/): Cut, resize, caption, normalize and export video with a tested FFmpeg toolkit.
+- [Video Script & Storyboard](https://suhanr.github.io/next-gen-claude-skills/skills/video-script-storyboard/): Hooks, scripts, shot lists and storyboards for explainers and short-form.
+- [Motion Graphics Video Coder](https://suhanr.github.io/next-gen-claude-skills/skills/motion-graphics-video-coder/): Render HTML/Canvas animation to MP4 with a deterministic frame renderer.
+- [SVG Graphics Designer](https://suhanr.github.io/next-gen-claude-skills/skills/svg-graphics-designer/): Hand-craft icons, logos and illustrations as clean SVG, and export to PNG.
+- [Brand Identity Designer](https://suhanr.github.io/next-gen-claude-skills/skills/brand-identity-designer/): Positioning, voice, color scales and a usable brand guideline.
+
+## Bundled open-source plugins (20, unmodified, own licenses)
+
+- superpowers (MIT, Jesse Vincent): TDD, systematic debugging, planning, code review, git worktrees and subagent-driven development.
+- frontend-design (Apache-2.0, Anthropic): Distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.
+- design-skills (MIT, Carlos Cuellar): UX research, design systems, accessibility audit, critique, journey mapping, interaction design and UX writing.
+- modern-web-guidance (Apache-2.0, Google Chrome): Current web-platform best practices and Chrome Extension (Manifest V3) guidance.
+- seo-audit (MIT, Sergey Skripko): Site, page and code-level SEO audits, fix plans and Search Console review.
+- skill-creator (Apache-2.0, Anthropic): Create, evaluate and iteratively improve Agent Skills.
+- humanizer (MIT, blader): Rewrite AI-sounding text so it reads like a person wrote it.
+- unslop (MIT, Jean-Luc Winkler): Writing guardrail against AI slop in English and German.
+- image-generation (MIT, Ahmed Raza): Prompting best practices for any text-to-image model.
+- motion-reel (MIT, Aries Spring): Product and showreel motion videos rendered from code.
+- watch-video (MIT, Marcin Sufa): Let Claude watch a video (local file or URL) via frames and transcript.
+- data (Apache-2.0, Anthropic): SQL, exploration, statistics, visualization, dashboards and validation.
+- bio-research (Apache-2.0, Anthropic): Life-science research workflows: single-cell QC, Nextflow, scvi-tools, problem selection.
+- finance (Apache-2.0, Anthropic): Financial statements, close management, reconciliation, variance and SOX testing.
+- marketing (Apache-2.0, Anthropic): Campaign plans, content, email sequences, brand review and performance reports.
+- product-management (Apache-2.0, Anthropic): Specs and PRDs, roadmaps, sprint planning, research synthesis and metrics review.
+- sales (Apache-2.0, Anthropic): Account research, call prep, pipeline and forecast reviews, outreach and deal management.
+- legal (Apache-2.0, Anthropic): Contract review, NDA triage, compliance checks and legal risk assessment (not legal advice).
+- productivity (Apache-2.0, Anthropic): Task management and workplace memory.
+- pdf-viewer (Apache-2.0, Anthropic): Interactive PDF viewing, annotation, form filling and signing.
 
 ## Project
 
