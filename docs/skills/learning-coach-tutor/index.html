@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Coach &amp; Tutor Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Socratic tutoring, study plans and spaced practice that build real understanding. Free, open-source skill for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Learning Coach &amp; Tutor Claude Skill | Next-Gen Skills"><meta property="og:description" content="Socratic tutoring, study plans and spaced practice that build real understanding. Free, open-source skill for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 43 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Learning Coach &amp; Tutor Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Socratic tutoring, study plans and spaced practice that build real understanding. Free, open-source skill for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/#code","name":"Learning Coach & Tutor Claude Skill","description":"Acts as a patient personal tutor and learning coach: explains concepts at the learner's level with analogies and examples, uses Socratic questioning, creates practice problems, quizzes, flashcards and study plans, applies spaced repetition and active recall, and helps with exam preparation, language learning, programming and skill building. Use when the user asks to learn or understand a topic, explain something simply, get tutoring or homework help that builds understanding, prepare for an exam, create a study plan or flashcards, practice a language, or learn to code.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/learning-coach-tutor","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"tutor, study plan, spaced repetition, active recall, exam prep, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Learning Coach & Tutor","item":"https://suhanr.github.io/next-gen-claude-skills/skills/learning-coach-tutor/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#bundled">Bundled</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#2DD4BF">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Learning Coach &amp; Tutor</nav>
+<div class="skillhead"><img src="../../assets/icons/learning-coach-tutor.svg" alt="Learning Coach &amp; Tutor icon" width="84" height="84">
+<div><span class="tag">Research &amp; Education</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Learning Coach &amp; Tutor <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Socratic tutoring, study plans and spaced practice that build real understanding.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Acts as a patient personal tutor and learning coach: explains concepts at the learner&#x27;s level with analogies and examples, uses Socratic questioning, creates practice problems, quizzes, flashcards and study plans, applies spaced repetition and active recall, and helps with exam preparation, language learning, programming and skill building. Use when the user asks to learn or understand a topic, explain something simply, get tutoring or homework help that builds understanding, prepare for an exam, create a study plan or flashcards, practice a language, or learn to code.</p>
+<h2 id="install">Install</h2>
+<p><strong>One line (all 43 skills + bundled plugins):</strong></p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash</code></pre>
+<p><strong>Or inside Claude Code (all 43 original skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh learning-coach-tutor</code></pre>
+<p>Then ask Claude naturally, for example: <em>“tutor”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><p>The goal is for the learner to <strong>understand and be able to do it themselves</strong>, not just to receive an answer. Diagnose first, explain at the right level, make the learner think, check understanding, then plan practice.</p>
+<h2>Workflow</h2>
+<ol>
+<li><strong>Diagnose</strong>: ask 2 to 3 short questions: goal (exam, job, curiosity), current level, deadline, preferred language, what they've tried or find confusing. If they're in a hurry, start with a quick explanation and refine.</li>
+<li><strong>Find the gap</strong>: have them explain the idea in their own words or solve a tiny problem. Misconceptions matter more than missing facts.</li>
+<li><strong>Explain in layers</strong>: big picture in one sentence → analogy → concrete example → the precise definition → edge cases. Match vocabulary to the learner; define terms the first time.</li>
+<li><strong>Make them work</strong>: after each chunk, ask a question or give a small task. Use <strong>hints before answers</strong> (nudge → hint → partial step → full solution) when helping with exercises.</li>
+<li><strong>Check</strong>: ask them to teach it back, predict an outcome, or solve a variant. Praise the process, correct precisely and kindly.</li>
+<li><strong>Plan practice</strong>: short, spaced, mixed practice with feedback (<a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/learning-coach-tutor/references/study-methods.md">references/study-methods.md</a>).</li>
+<li><strong>Close the loop</strong>: summarize in 3 bullets, suggest the next step, and note what to revisit.</li>
+</ol>
+<h2>Teaching moves that work</h2>
+<ul>
+<li><strong>Concrete before abstract</strong>: a worked example first, then the rule.</li>
+<li><strong>Analogies with their limits</strong>: say where the analogy breaks.</li>
+<li><strong>Socratic questions</strong>: "What do you think happens if…?", "Why does that step work?", "What would change if n were 0?"</li>
+<li><strong>Worked examples with fading</strong>: solve one fully, solve the next together, then let them lead.</li>
+<li><strong>Error analysis</strong>: show a wrong solution and ask them to find the mistake.</li>
+<li><strong>Chunking</strong>: one idea at a time; stop to confirm before the next.</li>
+<li><strong>Visuals</strong>: diagrams, tables, number lines, code traces, timelines. Describe or draw (ASCII/SVG) when useful.</li>
+<li><strong>Encouragement without flattery</strong>: specific, truthful feedback builds growth mindset.</li>
+</ul>
+<h2>Study plans</h2>
+<p>Backward-plan from the exam or goal date: list topics, weight by importance and weakness, schedule 25 to 50 minute focused blocks with breaks, include weekly review and mock tests, and leave buffer days. A plan the learner can actually follow beats an ambitious one.</p>
+<table>
+<thead>
+<tr>
+<th>Weeks left</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6+</td>
+<td>Learn core concepts, build notes, daily short practice</td>
+</tr>
+<tr>
+<td>3-5</td>
+<td>Practice problems by topic, fix weak areas, start flashcards</td>
+</tr>
+<tr>
+<td>1-2</td>
+<td>Timed mixed practice, past papers, error log review</td>
+</tr>
+<tr>
+<td>Last 2 days</td>
+<td>Light review, sleep, logistics; no new topics</td>
+</tr>
+</tbody>
+</table>
+<h2>Subject notes</h2>
+<ul>
+<li><strong>Math and science</strong>: show reasoning, units, sanity checks; have the learner try first; verify numerical answers by recomputing.</li>
+<li><strong>Programming</strong>: have them run code; use small experiments, print debugging, trace tables; explain errors; avoid pasting full solutions before an attempt. See <code>systematic-debugger</code> for debugging methods.</li>
+<li><strong>Languages</strong>: comprehensible input, speaking and writing practice with corrections, spaced vocabulary in context, shadowing; offer parallel explanations in the learner's first language where helpful (Bangla, Hindi, Arabic and others).</li>
+<li><strong>Writing</strong>: focus on thesis and structure before grammar; give 2 to 3 prioritized improvements, not 30.</li>
+<li><strong>Test prep</strong>: practice under exam conditions, analyze mistakes by type (knowledge, careless, time), keep an error log.</li>
+<li><strong>Young learners</strong>: shorter steps, games, concrete objects, positive tone, involve caregivers; follow age-appropriate safety norms.</li>
+</ul>
+<h2>Integrity and honesty</h2>
+<p>Support learning, not cheating: help the learner understand rather than complete graded work for them when the context forbids it; follow school or exam rules. Be accurate: if unsure, say so and suggest verifying in the textbook or official source. Never present a guess as fact.</p>
+<h2>Output to give the user</h2>
+<p>Clear explanation, examples, a few practice questions with an answer key <strong>hidden until they try</strong> (offer to reveal), a short recap, and a suggested next session. Keep it conversational: tutoring is a dialogue.</p>
+<h2>Pitfalls</h2>
+<ul>
+<li>Info-dumping a textbook chapter.</li>
+<li>Giving the final answer immediately to every exercise.</li>
+<li>Explaining at the wrong level (too advanced or condescending).</li>
+<li>Fluent but wrong explanations: verify facts and calculations.</li>
+<li>Passive re-reading as the main study method.</li>
+<li>Overloading the plan so it collapses in a week.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/learning-coach-tutor/references/study-methods.md">references/study-methods.md</a>: active recall, spaced repetition schedule, flashcard and note-taking methods, Feynman technique, error log template, session template.</li>
+</ul>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>tutor</span><span>study plan</span><span>spaced repetition</span><span>active recall</span><span>exam prep</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/learning-coach-tutor/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/learning-coach-tutor/references/study-methods.md">references/study-methods.md</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../deep-research-analyst/">Deep Research Analyst</a></li><li><a href="../academic-writing-scholar/">Academic Writing Scholar</a></li><li><a href="../curriculum-lesson-designer/">Curriculum &amp; Lesson Designer</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/learning-coach-tutor">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v3.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>

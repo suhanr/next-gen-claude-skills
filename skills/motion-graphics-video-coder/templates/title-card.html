@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Title card</title>
+<style>
+  html,body{margin:0;height:100%;background:#0f0e0c;overflow:hidden}
+  #stage{position:relative;width:100vw;height:100vh;font-family:Inter,system-ui,sans-serif;color:#f4efe6}
+  .bg{position:absolute;inset:0}
+  .t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+  h1{margin:0;font-size:9vw;font-weight:800;letter-spacing:-.03em}
+  h1 span{background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;color:transparent}
+  p{margin:1.2vw 0 0;font-size:2.6vw;color:#cfc8bc}
+  .bar{position:absolute;left:10vw;bottom:9vh;height:.5vh;background:#f2775a;border-radius:99px}
+</style></head>
+<body><div id="stage"><div class="bg" id="bg"></div>
+<div class="t" id="t"><h1>Motion <span>by code</span></h1><p id="sub">Deterministic, frame-exact, repeatable</p></div>
+<div class="bar" id="bar"></div></div>
+<script>
+// ---- helpers: pure functions of time ----
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);            // easeOutCubic
+const seg = (t, start, dur) => clamp((t - start) / dur);    // 0..1 progress of a segment
+const DURATION = 4;
+
+window.renderFrame = function (t) {
+  const h1 = document.querySelector("h1"), sub = document.getElementById("sub");
+  const a = ease(seg(t, 0.2, 0.9)), b = ease(seg(t, 0.9, 0.8)), out = ease(seg(t, DURATION - 0.6, 0.6));
+  h1.style.opacity = a * (1 - out);
+  h1.style.transform = `translateY(${(1 - a) * 40}px) scale(${0.96 + a * 0.04})`;
+  sub.style.opacity = b * (1 - out);
+  sub.style.transform = `translateY(${(1 - b) * 20}px)`;
+  document.getElementById("bar").style.width = `${80 * clamp(t / DURATION)}vw`;
+  document.getElementById("bg").style.background =
+    `radial-gradient(60vw 40vw at ${30 + 40 * clamp(t / DURATION)}% 30%, rgba(242,119,90,.35), transparent 70%),` +
+    `radial-gradient(50vw 35vw at 80% 80%, rgba(167,139,250,.25), transparent 70%), #0f0e0c`;
+};
+window.renderFrame(0);
+</script></body></html>

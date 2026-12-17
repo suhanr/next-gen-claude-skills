@@ -12,7 +12,7 @@
 <meta property="og:title" content="Open Source Maintainer Claude Skill | Next-Gen Skills"><meta property="og:description" content="Launch and grow healthy public repos: README, community files, releases. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
 <meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/open-source-maintainer/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Next-Gen Claude Skills: 26 production-grade Agent Skills for Claude">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 43 production-grade Agent Skills for Claude">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Open Source Maintainer Claude Skill | Next-Gen Skills">
 <meta name="twitter:description" content="Launch and grow healthy public repos: README, community files, releases. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
 <style>
@@ -38,8 +38,8 @@ h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;marg
 h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
-.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:760px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
-.install code{flex:1;white-space:nowrap;color:#ffd9cc;background:none!important;padding:0!important}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
 .art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
 .art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
 .art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
@@ -84,17 +84,19 @@ aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;colo
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
-<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#bundled">Bundled</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
 <a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
 <main id="main"><div class="wrap" style="--c:#F472B6">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Open Source Maintainer</nav>
 <div class="skillhead"><img src="../../assets/icons/open-source-maintainer.svg" alt="Open Source Maintainer icon" width="84" height="84">
-<div><span class="tag">Design &amp; Growth</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Open Source Maintainer <em>Claude Skill</em></h1>
+<div><span class="tag">Web, Design &amp; Growth</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Open Source Maintainer <em>Claude Skill</em></h1>
 <p class="lede" style="margin:0">Launch and grow healthy public repos: README, community files, releases.</p></div></div>
 <div class="cols"><article class="doc">
 <h2 style="margin-top:20px">What this skill does</h2><p>Launches and maintains healthy open-source projects, covering README and docs, licensing, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY policy, issue and PR templates, labels, CI, semantic versioning, changelogs, releases, triage and community growth. Use when the user asks to open-source a project, prepare a public GitHub repository, make a repo look professional, write contributor docs, set up releases, choose a license, triage issues, or grow contributors and adoption.</p>
 <h2 id="install">Install</h2>
-<p><strong>Claude Code plugin (all 26 skills):</strong></p>
+<p><strong>One line (all 43 skills + bundled plugins):</strong></p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash</code></pre>
+<p><strong>Or inside Claude Code (all 43 original skills):</strong></p>
 <pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
 /plugin install next-gen-skills@next-gen-skills</code></pre>
 <p><strong>Only this skill:</strong></p>
@@ -155,9 +157,9 @@ Never inflate stars, forks or reviews. It violates platform terms and destroys t
 </article>
 <aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>open source</span><span>README</span><span>CONTRIBUTING</span><span>semantic versioning</span><span>GitHub repo</span></div></div>
 <div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/open-source-maintainer/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/open-source-maintainer/references/community-files.md">references/community-files.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/open-source-maintainer/references/readme-anatomy.md">references/readme-anatomy.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/open-source-maintainer/templates/bug_report.yml">templates/bug_report.yml</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/open-source-maintainer/templates/pull_request_template.md">templates/pull_request_template.md</a></li></ul></div>
-<div class="box"><h2>Related skills</h2><ul><li><a href="../ui-ux-design-engineer/">UI / UX Design Engineer</a></li><li><a href="../technical-writer-documentation-engineer/">Technical Writer</a></li><li><a href="../seo-geo-specialist/">SEO &amp; GEO Specialist</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../ui-ux-design-engineer/">UI / UX Design Engineer</a></li><li><a href="../technical-writer-documentation-engineer/">Technical Writer</a></li><li><a href="../seo-geo-specialist/">SEO &amp; GEO Specialist</a></li><li><a href="../web-accessibility-auditor/">Web Accessibility Auditor</a></li><li><a href="../landing-page-conversion-designer/">Landing Page Conversion Designer</a></li></ul></div>
 <div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/open-source-maintainer">View on GitHub</a></div></aside></div></div></main>
-<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v2.0.0</div>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v3.0.0</div>
 <div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
 <script>
 const g=document.getElementById('grid');

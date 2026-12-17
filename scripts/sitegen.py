@@ -8,7 +8,7 @@ from datetime import date
 
 import markdown
 
-from catalog import AUTHOR, AUTHOR_URL, CATEGORIES, REPO, REPO_URL, SITE_URL, SKILLS, VERSION
+from catalog import AUTHOR, AUTHOR_URL, CATEGORIES, REPO, REPO_URL, SITE_URL, SKILLS, THIRD_PARTY, VERSION
 
 e = html.escape
 
@@ -35,8 +35,8 @@ h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;marg
 h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
-.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:760px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
-.install code{flex:1;white-space:nowrap;color:#ffd9cc;background:none!important;padding:0!important}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
 .art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
 .art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
 .art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
@@ -85,7 +85,9 @@ pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
 """
 
-INSTALL_CMD = "/plugin marketplace add suhanr/next-gen-claude-skills"
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/install.sh"
+INSTALL_CMD = f"curl -fsSL {RAW} | bash"
+PLUGIN_CMDS = f"/plugin marketplace add {REPO}\n/plugin install next-gen-skills@next-gen-skills"
 
 
 def page(*, title, desc, path, body, jsonld, depth, og_image="assets/social-preview.png", extra_head=""):
@@ -115,7 +117,7 @@ def page(*, title, desc, path, body, jsonld, depth, og_image="assets/social-prev
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="{rel or './'}"><img src="{rel}assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
-<nav aria-label="Primary"><a class="hide" href="{rel}#skills">Skills</a><a class="hide" href="{rel}#install">Install</a><a class="hide" href="{rel}#faq">FAQ</a>
+<nav aria-label="Primary"><a class="hide" href="{rel}#skills">Skills</a><a class="hide" href="{rel}#bundled">Bundled</a><a class="hide" href="{rel}#install">Install</a><a class="hide" href="{rel}#faq">FAQ</a>
 <a class="btn" href="{REPO_URL}" rel="noopener">GitHub</a></nav></div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div>© {date.today().year} <a href="{AUTHOR_URL}" rel="author">{AUTHOR}</a> · MIT licensed · v{VERSION}</div>
@@ -163,7 +165,9 @@ def skill_page(slug, fm, body_md, files):
 <div class="cols"><article class="doc">
 <h2 style="margin-top:20px">What this skill does</h2><p>{e(fm["description"])}</p>
 <h2 id="install">Install</h2>
-<p><strong>Claude Code plugin (all {len(SKILLS)} skills):</strong></p>
+<p><strong>One line (all {len(SKILLS)} skills + bundled plugins):</strong></p>
+<pre><code>{INSTALL_CMD}</code></pre>
+<p><strong>Or inside Claude Code (all {len(SKILLS)} original skills):</strong></p>
 <pre><code>/plugin marketplace add {REPO}
 /plugin install next-gen-skills@next-gen-skills</code></pre>
 <p><strong>Only this skill:</strong></p>
@@ -192,11 +196,13 @@ FAQ = [
     ("What are Claude Skills?",
      "A Claude Skill is a folder with a SKILL.md file (plus optional scripts and reference docs) that teaches Claude a repeatable way of working. Claude reads only each skill's short description up front and loads the full instructions when your request matches, so skills add expertise without bloating every conversation."),
     ("How do I install these skills in Claude Code?",
-     f"Run /plugin marketplace add {REPO} and then /plugin install next-gen-skills@next-gen-skills. Alternatively clone the repository and run ./scripts/install.sh to copy skills into ~/.claude/skills, or ./scripts/install.sh --project to install them for one project only."),
+     f"Run one line: {INSTALL_CMD}. It adds the plugin marketplace and installs everything through the claude CLI, or falls back to copying skill folders into ~/.claude/skills. Prefer to stay inside Claude Code? Run /plugin marketplace add {REPO} and then /plugin install next-gen-skills@next-gen-skills. Add --core after bash -s -- to skip the bundled third-party plugins."),
+    ("What are the bundled open-source plugins?",
+     f"Besides the {len(SKILLS)} original skills, the repository redistributes {len(THIRD_PARTY)} permissively licensed (MIT or Apache-2.0) plugins unmodified under third-party/, with their own license files and a THIRD_PARTY_NOTICES.md. They are written by their respective authors, not by this project, and some need external connectors. Plugins with AGPL or no license are deliberately excluded."),
     ("Do they work in Claude.ai and the Claude API?",
      "Yes. Every skill follows the Agent Skills format and passes a validator that enforces the platform's name and description limits. Run ./scripts/package.sh to build one zip per skill, then upload it in Claude.ai settings or through the Skills API. Availability depends on your Claude plan, so check Anthropic's documentation."),
     ("Are the skills free to use commercially?",
-     "Yes. The repository is MIT licensed: use, modify and redistribute them in personal and commercial projects."),
+     "Yes. The original skills are MIT licensed: use, modify and redistribute them in personal and commercial projects. Bundled third-party plugins keep their own MIT or Apache-2.0 licenses, listed in THIRD_PARTY_NOTICES.md."),
     ("Can I install just one skill?",
      "Yes. Skills are independent folders. Run ./scripts/install.sh <skill-name>, or copy a single folder from the skills directory."),
     ("How is a skill different from CLAUDE.md or a prompt?",
@@ -206,7 +212,7 @@ FAQ = [
 ]
 
 
-def home_page(skill_meta):
+def home_page(skill_meta, facts):
     cards = []
     for slug, m in SKILLS.items():
         color = _color(slug)
@@ -219,17 +225,22 @@ def home_page(skill_meta):
         f'<button class="pill" data-cat="{k}" aria-pressed="false">{v[0]}</button>' for k, v in CATEGORIES.items())
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
     n = len(SKILLS)
+    tp_n, tp_skills = len(THIRD_PARTY), sum(f["skills"] for f in facts.values())
+    tp_cards = "".join(
+        f'<div class="card" style="--c:#aaa196;cursor:default"><div><h3>{e(nm)}</h3><p>{e(m["blurb"])}</p>'
+        f'<small>{e(m["license"])} · {e(m["author"])} · {facts[nm]["skills"]} skill{"s" if facts[nm]["skills"] != 1 else ""}'
+        f'{" · needs connectors" if m["mcp"] else ""}</small></div></div>' for nm, m in THIRD_PARTY.items())
     art = "".join(f'<img src="assets/icons/{s}.svg" alt="" width="76" height="76">' for s in list(SKILLS)[1::2][:12])
     body = f"""<section class="hero"><div class="wrap"><div class="art" aria-hidden="true">{art}</div>
 <div class="eyebrow">Agent Skills for Claude Code &amp; Claude.ai</div>
 <h1>Next-Gen <em>Claude Skills</em></h1>
-<p class="lede">{n} free, production-grade skills that turn Claude into a full engineering team: full-stack, AI agents, MCP servers, security, DevOps, debugging, SEO and more. Install in one command.</p>
-<div class="cta"><a class="btn primary" href="#install">Install in 30 seconds</a><a class="btn" href="#skills">Browse {n} skills</a><a class="btn" href="{REPO_URL}" rel="noopener">★ Star on GitHub</a></div>
+<p class="lede">{n} free, production-grade skills across engineering, research, data, education, business, video, motion graphics and web, plus {tp_n} bundled open-source plugins. One command installs it all.</p>
+<div class="cta"><a class="btn primary" href="#install">Install in one line</a><a class="btn" href="#skills">Browse {n} skills</a><a class="btn" href="{REPO_URL}" rel="noopener">★ Star on GitHub</a></div>
 <div class="install" id="install"><code>{INSTALL_CMD}</code><button class="btn" data-copy="{INSTALL_CMD}">Copy</button></div>
-<div class="stats"><div><b>{n}</b><span>skills</span></div><div><b>{len(CATEGORIES)}</b><span>domains</span></div><div><b>MIT</b><span>license</span></div><div><b>CI</b><span>validated on every push</span></div></div>
+<div class="stats"><div><b>{n}</b><span>original skills</span></div><div><b>{tp_skills}</b><span>bundled skills</span></div><div><b>{len(CATEGORIES)}</b><span>domains</span></div><div><b>MIT</b><span>original license</span></div><div><b>CI</b><span>validated on every push</span></div></div>
 </div></section>
-<section class="block"><div class="wrap"><h2>One map, every stage of building software</h2><p class="sub">Use a single role for a focused task or chain several to go from idea to production.</p>
-<img class="map" src="assets/skill-map.png" width="1600" height="899" alt="Map of all {n} Claude skills grouped into six domains: Build, AI and Agents, Architecture and Data, Ship and Secure, Quality and Craft, Design and Growth" loading="lazy"></div></section>
+<section class="block"><div class="wrap"><h2>One map, from idea to production and beyond</h2><p class="sub">Use a single role for a focused task or chain several: build the product, research the market, write the pitch, cut the launch video.</p>
+<img class="map" src="assets/skill-map.png" width="1600" height="899" alt="Map of all {n} Claude skills grouped into nine domains including engineering, AI, research, business and video" loading="lazy"></div></section>
 <section class="block" id="skills"><div class="wrap"><h2>All {n} Claude skills</h2><p class="sub">Each skill has its own page with the full instructions, trigger phrases and install steps.</p>
 <div class="filters" role="group" aria-label="Filter skills">{pills}<input id="q" class="search" type="search" placeholder="Search skills…" aria-label="Search skills"></div>
 <div class="grid" id="grid">{"".join(cards)}</div></div></section>
@@ -242,10 +253,13 @@ def home_page(skill_meta):
 <div class="step"><h3>SEO checker</h3><p><code>seo_check.py</code> audits titles, canonicals, Open Graph and JSON-LD on any page.</p></div>
 <div class="step"><h3>Skill validator</h3><p><code>validate_skill.py</code> enforces platform limits and runs in CI for every skill.</p></div>
 <div class="step"><h3>Hooks and eval harness</h3><p>A tested Claude Code safety hook, a prompt eval harness and a hotspot finder for refactors.</p></div></div></div></section>
+<section class="block" id="bundled"><div class="wrap"><h2>Plus {tp_n} bundled open-source plugins ({tp_skills} more skills)</h2>
+<p class="sub">Permissively licensed (MIT or Apache-2.0) plugins redistributed unmodified from their authors, with licenses and notices kept. Not written by this project; see <a href="{REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</p>
+<div class="grid">{tp_cards}</div></div></section>
 <section class="block" id="faq"><div class="wrap"><h2>Frequently asked questions</h2><p class="sub">Everything you need to know before installing.</p>{faq_html}</div></section>"""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Next-Gen Claude Skills",
-         "description": f"{n} free, open-source Claude skills for engineering teams.", "inLanguage": "en",
+         "description": f"{n} free, open-source Claude skills across engineering, research, data, business, video and web.", "inLanguage": "en",
          "publisher": {"@type": "Person", "name": AUTHOR, "url": AUTHOR_URL}},
         {"@type": "SoftwareSourceCode", "@id": SITE_URL + "/#repo", "name": "Next-Gen Claude Skills", "codeRepository": REPO_URL,
          "programmingLanguage": "Markdown", "license": "https://opensource.org/license/mit", "version": VERSION,
@@ -258,7 +272,7 @@ def home_page(skill_meta):
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
     return page(title=f"Claude Skills: {n} Free Agent Skills for Claude Code",
-                desc=f"Free, open-source collection of {n} Claude Skills: full-stack, AI agents, MCP, security, DevOps, SEO and more. One-command install.",
+                desc=f"Free, open-source collection of {n} Claude Skills plus {tp_n} bundled plugins: engineering, research, data, business, video and web. One-line install.",
                 path="", body=body, jsonld=ld, depth=0)
 
 
@@ -303,18 +317,21 @@ Sitemap: {SITE_URL}/sitemap.xml
 """
 
 
-def llms_txt(descs):
+def llms_txt():
     lines = ["# Next-Gen Claude Skills", "",
              f"> {len(SKILLS)} free, MIT-licensed Agent Skills (SKILL.md) for Claude Code, Claude.ai and the Claude API: "
-             "full-stack engineering, AI agents, MCP servers, security, DevOps, debugging, SEO and open-source maintenance.", "",
-             f"Install in Claude Code: `/plugin marketplace add {REPO}` then `/plugin install next-gen-skills@next-gen-skills`.", ""]
+             "engineering, AI agents, MCP servers, security, DevOps, research, data, education, business, video editing, motion graphics, design and web.", "",
+             f"One-line install: `{INSTALL_CMD}`. Or in Claude Code: `/plugin marketplace add {REPO}` then `/plugin install next-gen-skills@next-gen-skills`.", ""]
     for key, (label, _, meaning) in CATEGORIES.items():
         lines += [f"## {label}", ""]
         for slug, m in SKILLS.items():
             if m["cat"] == key:
                 lines.append(f"- [{m['title']}]({SITE_URL}/skills/{slug}/): {m['tagline']}")
         lines.append("")
-    lines += ["## Project", "",
+    lines += [f"## Bundled open-source plugins ({len(THIRD_PARTY)}, unmodified, own licenses)", ""]
+    for nm, m in THIRD_PARTY.items():
+        lines.append(f"- {nm} ({m['license']}, {m['author']}): {m['blurb']}")
+    lines += ["", "## Project", "",
               f"- [Repository]({REPO_URL}): source, issues and releases",
               f"- [Contributing]({REPO_URL}/blob/main/CONTRIBUTING.md): how to add or improve a skill",
               f"- [License]({REPO_URL}/blob/main/LICENSE): MIT", ""]

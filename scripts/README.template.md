@@ -20,40 +20,59 @@
 
 # Next-Gen Claude Skills
 
-**{{COUNT}} free, open-source Claude Skills** (Agent Skills, `SKILL.md`) that give Claude the working habits of a senior engineering team: full-stack development, AI agents, MCP servers, prompt engineering, security, DevOps, debugging, API design, SEO and more.
+**{{COUNT}} free, open-source Claude Skills** (Agent Skills, `SKILL.md`) across **{{DOMAINS}} domains**: software engineering, AI agents and MCP, security and DevOps, research, data, education, business, video editing, motion graphics, design and web. Plus **{{TP_COUNT}} bundled open-source plugins** ({{TP_SKILLS}} more skills) so one install gives Claude a complete toolbox.
 
-Works with **Claude Code**, **Claude.ai** and the **Claude API**. Install the whole set as a Claude Code plugin in one command, or copy only the skills you need.
+Works with **Claude Code**, **Claude.ai** and the **Claude API**.
 
 > **Why skills?** A skill is a folder of instructions, checklists and scripts that Claude loads *only when your request matches it*. You get deep, repeatable expertise without stuffing every conversation with a giant prompt.
 
 ## Install
 
-### Option 1: Claude Code plugin (all skills)
+**One line. Everything.**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/{{REPO}}/main/install.sh | bash
+```
+
+It adds the plugin marketplace and installs all {{COUNT}} original skills plus the {{TP_COUNT}} bundled plugins through the `claude` CLI. No `claude` CLI? It falls back to copying skill folders into `~/.claude/skills`. Restart Claude Code afterwards.
+
+<details>
+<summary><b>Other ways to install</b></summary>
+
+**Only the original skills** (skip bundled third-party plugins):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/{{REPO}}/main/install.sh | bash -s -- --core
+```
+
+**Inside Claude Code:**
 
 ```text
 /plugin marketplace add {{REPO}}
 /plugin install next-gen-skills@next-gen-skills
 ```
 
-### Option 2: Script (pick what you need)
+Any bundled plugin installs individually, for example `/plugin install superpowers@next-gen-skills`.
+
+**Pick individual skills from a clone:**
 
 ```bash
-git clone --depth 1 https://github.com/{{REPO}}.git
-cd next-gen-claude-skills
-
+git clone --depth 1 https://github.com/{{REPO}}.git && cd next-gen-claude-skills
 ./scripts/install.sh --list                  # see every skill
-./scripts/install.sh                         # install all to ~/.claude/skills
 ./scripts/install.sh seo-geo-specialist      # install one
-./scripts/install.sh --project               # install to ./.claude/skills for this project only
+./scripts/install.sh --project               # ./.claude/skills for this project only
 ```
 
-### Option 3: Claude.ai or the API
+**Claude.ai or the API:**
 
 ```bash
 ./scripts/package.sh            # builds dist/<skill>.zip for every skill
 ```
 
 Upload a zip in Claude.ai under *Settings → Capabilities → Skills*, or send it through the Skills API. Plan availability changes, so check Anthropic's current documentation.
+
+**Preview what the installer will do:** add `--dry-run` (`... | bash -s -- --dry-run`). The script is short and readable: [install.sh](install.sh).
+</details>
 
 ### Verify
 
@@ -70,6 +89,14 @@ Start Claude Code and ask: *“Which skills do you have available?”*, or just 
 Each skill is a self-contained folder. Use one for a focused task, or chain several for a whole product.
 {{SKILLS_TABLE}}
 
+## Bundled open-source plugins
+
+These {{TP_COUNT}} plugins are redistributed **unmodified** from their authors (MIT or Apache-2.0), each with its own `LICENSE`, so a single install covers workflow discipline (TDD, debugging, code review), design and UX, writing, media, data, and business functions. They are **not written by this project**. Provenance, licenses and the reasons some plugins are excluded are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+{{TP_TABLE}}
+
+<sub>*Needs connectors*: the plugin ships an `.mcp.json` pointing at external services (CRM, warehouse, e-signature and so on). Skills still load; features that touch those services work after you authorize them.</sub>
+
 ## How skills combine
 
 | Goal | Chain |
@@ -79,6 +106,11 @@ Each skill is a self-contained folder. Use one for a focused task, or chain seve
 | Rescue a legacy app | Debugger → Legacy Modernization → QA → Performance → Code Review |
 | Launch a public repo | Open Source Maintainer → Technical Writer → SEO/GEO → Skill Author |
 | Tame your coding agent | Coding Agent Configurator → Skill Author → Prompt & Context |
+| Make a product video | Video Script & Storyboard → Motion Graphics Video Coder → Video Editing (FFmpeg) → Brand Identity |
+| Write a research report | Deep Research Analyst → Data Wrangling → Data Visualization → Academic Writing |
+| Teach a course | Curriculum Designer → Learning Coach → Web Accessibility → Localization |
+| Raise money | Business Strategy → Startup Finance Modeler → Data Visualization → Pitch & Proposal Writer |
+| Launch a landing page | Brand Identity → Landing Page Conversion → UI/UX → Accessibility → SEO/GEO |
 
 ## Verified helpers, not just prose
 
@@ -93,6 +125,15 @@ Where a script beats instructions, the skill ships one, and each was executed be
 | [`seo_check.py`](skills/seo-geo-specialist/scripts/seo_check.py) | seo-geo-specialist | Audits title, canonical, Open Graph and JSON-LD on any page |
 | [`hotspots.sh`](skills/legacy-modernization-engineer/scripts/hotspots.sh) | legacy-modernization-engineer | Ranks files by churn × size to find where refactoring pays off |
 | [OpenAPI example](skills/api-design-engineer/templates/openapi.example.yaml) | api-design-engineer | Complete OpenAPI 3.1 contract, validated with a spec validator |
+| [`vidtool.sh`](skills/video-editing-ffmpeg/scripts/vidtool.sh) | video-editing-ffmpeg | trim, vertical 9:16, compress, normalize, GIF, subtitles, concat and more; each subcommand run on real media |
+| [`render_video.cjs`](skills/motion-graphics-video-coder/scripts/render_video.cjs) | motion-graphics-video-coder | Deterministic HTML/Canvas → MP4 renderer (Playwright + FFmpeg); rendered a 4 s 720p title card end to end |
+| [`svg_to_png.cjs`](skills/svg-graphics-designer/scripts/svg_to_png.cjs) | svg-graphics-designer | Export SVG to crisp PNG at any scale |
+| [`palette.py`](skills/brand-identity-designer/scripts/palette.py) | brand-identity-designer | 50-950 color scales to CSS variables or JSON |
+| [`contrast.py`](skills/web-accessibility-auditor/scripts/contrast.py) | web-accessibility-auditor | WCAG contrast ratio with an accessible-color suggestion |
+| [`svg_chart.py`](skills/data-visualization-designer/scripts/svg_chart.py) | data-visualization-designer | CSV → accessible bar/line SVG chart |
+| [`csv_profile.py`](skills/data-wrangling-profiler/scripts/csv_profile.py) | data-wrangling-profiler | Stdlib profiler: types, nulls, outliers, sentinels, duplicates |
+| [`unit_economics.py`](skills/startup-finance-modeler/scripts/unit_economics.py) | startup-finance-modeler | LTV, CAC, payback, runway and burn multiple, checked against hand calculation |
+| [`check_locales.py`](skills/localization-i18n-engineer/scripts/check_locales.py) | localization-i18n-engineer | Finds missing/extra keys, placeholder and ICU plural mistakes |
 
 ## Design principles
 
@@ -105,11 +146,14 @@ Where a script beats instructions, the skill ships one, and each was executed be
 
 ```text
 .
-├── skills/                      # the {{COUNT}} skills (one folder each, folder name = skill name)
+├── install.sh                   # one-line installer
+├── skills/                      # the {{COUNT}} original skills (folder name = skill name)
 │   └── <skill-name>/
 │       ├── SKILL.md             # frontmatter + instructions
 │       ├── references/          # deep docs, loaded on demand
 │       └── scripts/ templates/  # tested helpers
+├── third-party/                 # {{TP_COUNT}} bundled open-source plugins, unmodified, with licenses
+├── THIRD_PARTY_NOTICES.md       # authors, licenses, exclusions
 ├── .claude-plugin/              # Claude Code plugin + marketplace manifests
 ├── scripts/                     # install, package, build and site generator
 ├── docs/                        # generated SEO website ({{SITE_URL}}/)
@@ -128,13 +172,13 @@ A skill is a folder with a `SKILL.md` (name, description, instructions) and opti
 <details>
 <summary><b>Are these free for commercial use?</b></summary>
 
-Yes. MIT licensed. Use, modify and redistribute freely.
+Yes. The original skills are MIT licensed. Bundled plugins under `third-party/` keep their own MIT or Apache-2.0 licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 </details>
 
 <details>
 <summary><b>Do I need all {{COUNT}}?</b></summary>
 
-No. Skills are independent. Install one with `./scripts/install.sh <skill-name>`.
+No. Skills are independent. Install one with `./scripts/install.sh <skill-name>`, or add `--core` to the one-line installer to skip bundled plugins.
 </details>
 
 <details>
@@ -162,6 +206,7 @@ python3 skills/skill-author/scripts/validate_skill.py skills
 - [x] {{COUNT}} role-based skills, validated in CI
 - [x] Claude Code plugin and marketplace manifests
 - [x] Installer and zip packager
+- [x] One-line installer and bundled open-source plugins
 - [x] Documentation website with one SEO page per skill
 - [x] Community files, issue and PR templates
 - [ ] Per-skill eval prompts with recorded baselines
@@ -175,6 +220,6 @@ If these skills save you time, **star the repo**, share it with a teammate, and 
 
 ## License
 
-[MIT](LICENSE) © Suhanur Rahman. Created and maintained by [@suhanr](https://github.com/suhanr).
+Original skills and tooling: [MIT](LICENSE) © Suhanur Rahman, created and maintained by [@suhanr](https://github.com/suhanr). Bundled plugins in `third-party/` remain under their own licenses ([notices](THIRD_PARTY_NOTICES.md)). "Claude" and "Anthropic" are trademarks of Anthropic, PBC; this community project is not affiliated with or endorsed by Anthropic.
 
 <p align="center"><sub>Next-Gen Claude Skills · v{{VERSION}} · Build faster. Think deeper. Ship better.</sub></p>

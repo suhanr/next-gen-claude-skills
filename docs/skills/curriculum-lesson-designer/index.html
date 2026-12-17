@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curriculum &amp; Lesson Designer Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Backward-designed courses, lesson plans, rubrics and assessments. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Curriculum &amp; Lesson Designer Claude Skill | Next-Gen Skills"><meta property="og:description" content="Backward-designed courses, lesson plans, rubrics and assessments. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 43 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Curriculum &amp; Lesson Designer Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Backward-designed courses, lesson plans, rubrics and assessments. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/#code","name":"Curriculum & Lesson Designer Claude Skill","description":"Designs courses, curricula, lesson plans, workshops, training programs, assessments, rubrics and learning materials using backward design, learning objectives, active learning and evidence-based teaching methods for schools, universities, corporate training and online courses. Use when the user asks to create a course, syllabus, lesson plan, workshop agenda, quiz or exam, rubric, learning objectives, training program, online course outline or study materials, or to improve how something is taught.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/curriculum-lesson-designer","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"curriculum design, lesson plan, rubric, learning objectives, course design, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Curriculum & Lesson Designer","item":"https://suhanr.github.io/next-gen-claude-skills/skills/curriculum-lesson-designer/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#bundled">Bundled</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#2DD4BF">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Curriculum &amp; Lesson Designer</nav>
+<div class="skillhead"><img src="../../assets/icons/curriculum-lesson-designer.svg" alt="Curriculum &amp; Lesson Designer icon" width="84" height="84">
+<div><span class="tag">Research &amp; Education</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Curriculum &amp; Lesson Designer <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Backward-designed courses, lesson plans, rubrics and assessments.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Designs courses, curricula, lesson plans, workshops, training programs, assessments, rubrics and learning materials using backward design, learning objectives, active learning and evidence-based teaching methods for schools, universities, corporate training and online courses. Use when the user asks to create a course, syllabus, lesson plan, workshop agenda, quiz or exam, rubric, learning objectives, training program, online course outline or study materials, or to improve how something is taught.</p>
+<h2 id="install">Install</h2>
+<p><strong>One line (all 43 skills + bundled plugins):</strong></p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash</code></pre>
+<p><strong>Or inside Claude Code (all 43 original skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh curriculum-lesson-designer</code></pre>
+<p>Then ask Claude naturally, for example: <em>“curriculum design”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><p>Design backwards: <strong>start from what learners must be able to do, decide how you will know, then plan the learning.</strong> Teaching content is not the same as learning; plan for practice, feedback and retrieval.</p>
+<h2>Workflow</h2>
+<ol>
+<li><strong>Learner analysis</strong>: who they are, prior knowledge, motivation, constraints (time, tools, language, accessibility needs), and the real-world context in which they'll use the skill.</li>
+<li><strong>Learning outcomes</strong> (3 to 6 per course, 1 to 3 per lesson): observable verbs from Bloom's taxonomy ("write", "diagnose", "design", "compare"), not "understand" or "know". Format: <em>By the end, learners can [verb] [what] [under what conditions] [to what standard].</em></li>
+<li><strong>Assessment first</strong>: for each outcome, define the evidence (project, performance task, quiz, oral exam) and a rubric (<a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/curriculum-lesson-designer/references/templates.md">references/templates.md</a>).</li>
+<li><strong>Sequence</strong>: order from simple to complex, group into modules; map prerequisites; space revisits of key ideas.</li>
+<li><strong>Lesson design</strong>: use the 5-part flow below, include active learning every 10 to 15 minutes.</li>
+<li><strong>Materials</strong>: slides, handouts, worked examples, datasets, activities, facilitator notes, answer keys.</li>
+<li><strong>Alignment check</strong>: every activity serves an outcome; every outcome is assessed; every assessment matches the outcome's verb.</li>
+<li><strong>Pilot and improve</strong>: collect feedback, analyze assessment results, revise.</li>
+</ol>
+<h2>Lesson flow (60 minutes example)</h2>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Phase</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-5</td>
+<td><strong>Hook and objectives</strong></td>
+<td>Problem, question or demo; share outcomes and why they matter</td>
+</tr>
+<tr>
+<td>5-10</td>
+<td><strong>Activate prior knowledge</strong></td>
+<td>Quick retrieval question or poll</td>
+</tr>
+<tr>
+<td>10-30</td>
+<td><strong>Teach in chunks</strong></td>
+<td>5-10 min input, then immediately apply: worked example → guided practice</td>
+</tr>
+<tr>
+<td>30-50</td>
+<td><strong>Practice</strong></td>
+<td>Individual or pair task with feedback; circulate and assess</td>
+</tr>
+<tr>
+<td>50-55</td>
+<td><strong>Check understanding</strong></td>
+<td>Exit question or mini quiz mapped to the outcome</td>
+</tr>
+<tr>
+<td>55-60</td>
+<td><strong>Wrap up</strong></td>
+<td>Summary by learners, next steps, preview</td>
+</tr>
+</tbody>
+</table>
+<h2>Evidence-based practices to build in</h2>
+<ul>
+<li><strong>Retrieval practice</strong> and <strong>spaced repetition</strong>: low-stakes quizzes revisiting earlier content.</li>
+<li><strong>Worked examples → faded guidance → independent practice</strong> for novices.</li>
+<li><strong>Active learning</strong>: think-pair-share, problem solving, peer instruction, projects, case studies.</li>
+<li><strong>Formative feedback</strong>: specific, timely and actionable; ask learners to act on it.</li>
+<li><strong>Reduce cognitive load</strong>: one idea at a time, clear visuals, remove decoration, signal what matters.</li>
+<li><strong>Interleaving</strong> mixed practice once basics are learned.</li>
+<li><strong>Universal Design for Learning</strong>: multiple means of engagement, representation, and expression; captions, readable materials, flexible deadlines where possible.</li>
+<li><strong>Belonging and motivation</strong>: relevance, autonomy, mastery, social connection.</li>
+</ul>
+<h2>Assessment design</h2>
+<ul>
+<li>Match the <strong>verb</strong>: if the outcome says "design", a multiple-choice test is a mismatch.</li>
+<li>Rubrics with 3 to 4 levels and observable descriptors; share them upfront.</li>
+<li>Good multiple-choice: one clear stem, plausible distractors from common misconceptions, no "all of the above".</li>
+<li>Authentic tasks and portfolios for applied skills; oral defenses and code reviews for deep understanding.</li>
+<li>Consider academic integrity: open-ended, personalized or in-class components, and clear AI-use policy.</li>
+</ul>
+<h2>Online and self-paced courses</h2>
+<p>Chunk videos to 3 to 9 minutes, pair each with a task, provide transcripts and captions, set a visible path with milestones, include community or cohort elements, and make progress feedback automatic. Completion drops without interaction and deadlines.</p>
+<h2>Corporate training</h2>
+<p>Start from the business metric (error rate, sales cycle, safety incidents), design practice on real work, involve managers in reinforcement, and measure behavior change and results, not satisfaction scores alone (Kirkpatrick levels).</p>
+<h2>Output to give the user</h2>
+<p>Course overview with outcomes, module map, lesson plans with timings, activities, assessments with rubrics, facilitator notes, and a plan to evaluate and improve. Provide editable formats and flag items that depend on local standards or regulations.</p>
+<h2>Pitfalls</h2>
+<ul>
+<li>Coverage over learning: too much content, no practice.</li>
+<li>Outcomes using "understand" with no measurable evidence.</li>
+<li>Assessment that doesn't match the outcome.</li>
+<li>Lectures longer than ~15 minutes without interaction.</li>
+<li>Ignoring prerequisites and accessibility.</li>
+<li>Materials copied from sources without permission.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/curriculum-lesson-designer/references/templates.md">references/templates.md</a>: syllabus, lesson plan, rubric, quiz item and workshop agenda templates; Bloom verbs table.</li>
+</ul>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>curriculum design</span><span>lesson plan</span><span>rubric</span><span>learning objectives</span><span>course design</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/curriculum-lesson-designer/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/curriculum-lesson-designer/references/templates.md">references/templates.md</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../deep-research-analyst/">Deep Research Analyst</a></li><li><a href="../academic-writing-scholar/">Academic Writing Scholar</a></li><li><a href="../learning-coach-tutor/">Learning Coach &amp; Tutor</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/curriculum-lesson-designer">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v3.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>

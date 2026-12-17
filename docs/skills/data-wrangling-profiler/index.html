@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Wrangling &amp; Profiling Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Profile, clean and validate messy datasets with a stdlib CSV profiler. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Data Wrangling &amp; Profiling Claude Skill | Next-Gen Skills"><meta property="og:description" content="Profile, clean and validate messy datasets with a stdlib CSV profiler. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 43 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Data Wrangling &amp; Profiling Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Profile, clean and validate messy datasets with a stdlib CSV profiler. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/#code","name":"Data Wrangling & Profiling Claude Skill","description":"Profiles, cleans, reshapes and validates messy tabular data (CSV, Excel, JSON, database exports) with pandas, SQL or plain Python, producing a data-quality report, a reproducible cleaning script and documented assumptions. Use when the user asks to clean or explore a dataset, find missing values, duplicates or outliers, merge or reshape tables, fix dates and encodings, validate data quality, or prepare data for analysis, a dashboard or a model.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/data-wrangling-profiler","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"data cleaning, data profiling, pandas, CSV, data quality, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Data Wrangling & Profiling","item":"https://suhanr.github.io/next-gen-claude-skills/skills/data-wrangling-profiler/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#bundled">Bundled</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#5BC0EB">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Data Wrangling &amp; Profiling</nav>
+<div class="skillhead"><img src="../../assets/icons/data-wrangling-profiler.svg" alt="Data Wrangling &amp; Profiling icon" width="84" height="84">
+<div><span class="tag">Architecture &amp; Data</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Data Wrangling &amp; Profiling <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Profile, clean and validate messy datasets with a stdlib CSV profiler.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Profiles, cleans, reshapes and validates messy tabular data (CSV, Excel, JSON, database exports) with pandas, SQL or plain Python, producing a data-quality report, a reproducible cleaning script and documented assumptions. Use when the user asks to clean or explore a dataset, find missing values, duplicates or outliers, merge or reshape tables, fix dates and encodings, validate data quality, or prepare data for analysis, a dashboard or a model.</p>
+<h2 id="install">Install</h2>
+<p><strong>One line (all 43 skills + bundled plugins):</strong></p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash</code></pre>
+<p><strong>Or inside Claude Code (all 43 original skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh data-wrangling-profiler</code></pre>
+<p>Then ask Claude naturally, for example: <em>“data cleaning”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><p>Most analysis problems are data problems. <strong>Profile before you trust, clean reproducibly, and document every decision</strong> so results can be re-run and audited. Never silently drop or alter data.</p>
+<h2>Workflow</h2>
+<ol>
+<li><strong>Understand the data's meaning</strong>: source, owner, grain (one row = what?), time period, key columns, units, known quirks. Ask for a data dictionary or write one.</li>
+<li><strong>Profile</strong>: <code>python3 scripts/csv_profile.py data.csv</code> shows rows, types, missing %, uniques, ranges, duplicates, outliers, whitespace, placeholder and sentinel values (<code>N/A</code>, <code>-</code>, <code>9999</code>). Read every flag.</li>
+<li><strong>Decide the rules</strong> for each issue and write them down (<a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/references/cleaning-playbook.md">references/cleaning-playbook.md</a>): fix, flag, or exclude, with the reason.</li>
+<li><strong>Clean in code, never by hand</strong>: keep the raw file untouched, write a script that reads raw and writes clean, and log counts (rows in, rows removed by rule, rows out).</li>
+<li><strong>Validate</strong>: assertions for keys unique, no nulls where required, values in range, referential integrity, row-count reconciliation against the source.</li>
+<li><strong>Report</strong>: a short data-quality summary (what was wrong, what you did, what remains uncertain) and the cleaned dataset plus the script.</li>
+</ol>
+<h2>Quick profile</h2>
+<pre><code class="language-bash">python3 scripts/csv_profile.py data.csv            # human readable
+python3 scripts/csv_profile.py data.csv --json     # machine readable
+python3 scripts/csv_profile.py data.tsv --delimiter $'\t'
+</code></pre>
+<p>Standard library only, so it runs anywhere. Example finding: <code>revenue [int] missing 2 (28.6%) ... 1 outliers (IQR rule), suspicious sentinel value (9999)</code>.</p>
+<h2>Cleaning checklist</h2>
+<ul>
+<li><strong>Types</strong>: parse dates with an explicit format and timezone; numbers with thousands separators and currency symbols; booleans (<code>yes/no/Y/N</code>).</li>
+<li><strong>Missing</strong>: distinguish truly missing, not applicable and zero. Impute only with a stated method; keep an <code>is_imputed</code> flag.</li>
+<li><strong>Duplicates</strong>: define the key; decide keep-first/last/merge; report counts.</li>
+<li><strong>Text</strong>: trim whitespace, normalize case and Unicode (NFKC), standardize categories with a mapping table, handle encoding (UTF-8 with BOM, Windows-1252).</li>
+<li><strong>Outliers</strong>: investigate, don't auto-delete. Errors vs real extremes need a domain call.</li>
+<li><strong>Units and currency</strong>: normalize and record the conversion rate and date.</li>
+<li><strong>Joins</strong>: check key uniqueness on both sides first; compare row counts before and after; watch fan-out and silent drops (anti-join to find non-matches).</li>
+<li><strong>Reshaping</strong>: wide ↔ long (<code>melt</code>/<code>pivot</code>), one observation per row, one variable per column (tidy data).</li>
+<li><strong>Privacy</strong>: remove or hash personal data you do not need; never paste real PII into prompts or public places.</li>
+</ul>
+<h2>pandas starter</h2>
+<pre><code class="language-python">import pandas as pd
+raw = pd.read_csv(&quot;raw.csv&quot;, dtype=str, keep_default_na=False)       # read everything as text first
+df = raw.copy()
+df.columns = df.columns.str.strip().str.lower().str.replace(r&quot;\W+&quot;, &quot;_&quot;, regex=True)
+df = df.apply(lambda s: s.str.strip())
+df = df.replace({&quot;&quot;: pd.NA, &quot;N/A&quot;: pd.NA, &quot;n/a&quot;: pd.NA, &quot;-&quot;: pd.NA})
+df[&quot;revenue&quot;] = pd.to_numeric(df[&quot;revenue&quot;].str.replace(&quot;,&quot;, &quot;&quot;), errors=&quot;coerce&quot;)
+df[&quot;signup&quot;] = pd.to_datetime(df[&quot;signup&quot;], format=&quot;%Y-%m-%d&quot;, errors=&quot;coerce&quot;)
+before = len(df); df = df.drop_duplicates(subset=[&quot;id&quot;], keep=&quot;first&quot;)
+print(f&quot;dropped {before - len(df)} duplicate ids&quot;)
+assert df[&quot;id&quot;].is_unique and df[&quot;revenue&quot;].dropna().ge(0).all()
+df.to_csv(&quot;clean.csv&quot;, index=False)
+</code></pre>
+<p>For large data prefer SQL, DuckDB or Polars over loading everything into pandas.</p>
+<h2>Output to give the user</h2>
+<p>Clean data file, the script, a data-quality summary (counts per rule), assumptions and open questions, and a data dictionary. State exactly what was checked and what could not be verified.</p>
+<h2>Pitfalls</h2>
+<ul>
+<li>Cleaning in Excel by hand with no record.</li>
+<li>Coercing errors to NaN and never counting them.</li>
+<li>Dropping rows that matter (for example all rows with any null).</li>
+<li>Joining on non-unique keys and inflating totals.</li>
+<li>Ambiguous dates (<code>03/04/2024</code>): confirm day-first or month-first.</li>
+<li>Silently converting IDs to numbers (losing leading zeros).</li>
+<li>Treating sentinels (<code>-1</code>, <code>9999</code>) as real values.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/references/cleaning-playbook.md">references/cleaning-playbook.md</a>: decision table per issue, SQL equivalents, data-quality report template.</li>
+<li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/scripts/csv_profile.py">scripts/csv_profile.py</a>: dependency-free profiler (tested).</li>
+</ul>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>data cleaning</span><span>data profiling</span><span>pandas</span><span>CSV</span><span>data quality</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/references/cleaning-playbook.md">references/cleaning-playbook.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/data-wrangling-profiler/scripts/csv_profile.py">scripts/csv_profile.py</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../software-system-architect/">Software / System Architect</a></li><li><a href="../database-data-engineer/">Database &amp; Data Engineer</a></li><li><a href="../data-analyst-research-scientist/">Data Analyst &amp; Research Scientist</a></li><li><a href="../data-visualization-designer/">Data Visualization Designer</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/data-wrangling-profiler">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v3.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>

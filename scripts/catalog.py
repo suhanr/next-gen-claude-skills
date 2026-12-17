@@ -7,7 +7,7 @@ REPO_URL = f"https://github.com/{REPO}"
 SITE_URL = "https://suhanr.github.io/next-gen-claude-skills"
 AUTHOR = "Suhanur Rahman"
 AUTHOR_URL = "https://github.com/suhanr"
-VERSION = "2.0.0"
+VERSION = "3.0.0"
 
 # key -> (label, color, one-line meaning)
 CATEGORIES = {
@@ -16,7 +16,10 @@ CATEGORIES = {
     "arch":    ("Architecture & Data", "#5BC0EB", "System design, databases and analysis"),
     "ship":    ("Ship & Secure",      "#5FD08E", "Deploy, protect and speed up production"),
     "quality": ("Quality & Craft",    "#F5C451", "Test, debug, review and modernize code"),
-    "growth":  ("Design & Growth",    "#F472B6", "Interfaces, docs, search and community"),
+    "growth":  ("Web, Design & Growth", "#F472B6", "Interfaces, accessibility, docs, search and community"),
+    "research": ("Research & Education", "#2DD4BF", "Deep research, scholarship, teaching and learning"),
+    "business": ("Business & Finance",  "#FB923C", "Strategy, unit economics, pitches and proposals"),
+    "media":   ("Video, Motion & Graphics", "#D946EF", "Edit video, code motion graphics, design visuals and brands"),
 }
 
 # slug -> dict(title, short, cat, icon, tagline, keywords)
@@ -130,6 +133,79 @@ SKILLS = {
         title="Open Source Maintainer", short="Open Source", cat="growth", icon="heart",
         tagline="Launch and grow healthy public repos: README, community files, releases.",
         keywords=["open source", "README", "CONTRIBUTING", "semantic versioning", "GitHub repo"]),
+
+    "web-accessibility-auditor": dict(
+        title="Web Accessibility Auditor", short="Accessibility", cat="growth", icon="eye",
+        tagline="WCAG 2.2 AA audits with a contrast checker and prioritized fixes.",
+        keywords=["WCAG 2.2", "accessibility audit", "color contrast", "ARIA", "screen reader"]),
+    "landing-page-conversion-designer": dict(
+        title="Landing Page Conversion Designer", short="Landing Pages", cat="growth", icon="funnel",
+        tagline="Messaging, structure and CRO experiments for pages that convert.",
+        keywords=["landing page", "conversion rate optimization", "copywriting", "A/B test", "CTA"]),
+    "localization-i18n-engineer": dict(
+        title="Localization & i18n Engineer", short="i18n / L10n", cat="growth", icon="globe",
+        tagline="Internationalize apps with ICU messages, RTL, locales and a key-checker script.",
+        keywords=["i18n", "localization", "ICU MessageFormat", "RTL", "Intl API"]),
+
+    "deep-research-analyst": dict(
+        title="Deep Research Analyst", short="Deep Research", cat="research", icon="research",
+        tagline="Multi-source research with source grading, citations and honest confidence.",
+        keywords=["deep research", "literature review", "source evaluation", "fact checking", "citations"]),
+    "academic-writing-scholar": dict(
+        title="Academic Writing Scholar", short="Academic Writing", cat="research", icon="scroll",
+        tagline="Structure papers, theses and grants; argue clearly and cite correctly.",
+        keywords=["academic writing", "thesis", "research paper", "peer review", "citation style"]),
+    "curriculum-lesson-designer": dict(
+        title="Curriculum & Lesson Designer", short="Curriculum", cat="research", icon="cap",
+        tagline="Backward-designed courses, lesson plans, rubrics and assessments.",
+        keywords=["curriculum design", "lesson plan", "rubric", "learning objectives", "course design"]),
+    "learning-coach-tutor": dict(
+        title="Learning Coach & Tutor", short="Tutor", cat="research", icon="target",
+        tagline="Socratic tutoring, study plans and spaced practice that build real understanding.",
+        keywords=["tutor", "study plan", "spaced repetition", "active recall", "exam prep"]),
+
+    "business-strategy-analyst": dict(
+        title="Business Strategy Analyst", short="Strategy", cat="business", icon="compass",
+        tagline="Market sizing, competitor analysis, positioning, go-to-market and OKRs.",
+        keywords=["business strategy", "market sizing", "competitive analysis", "go-to-market", "OKRs"]),
+    "startup-finance-modeler": dict(
+        title="Startup Finance Modeler", short="Finance Model", cat="business", icon="calculator",
+        tagline="Unit economics, runway and scenarios with a verified calculator script.",
+        keywords=["unit economics", "LTV CAC", "runway", "financial model", "burn multiple"]),
+    "pitch-proposal-writer": dict(
+        title="Pitch & Proposal Writer", short="Pitch & Proposals", cat="business", icon="presentation",
+        tagline="Investor decks, proposals, one-pagers and outreach that persuade with proof.",
+        keywords=["pitch deck", "business proposal", "executive summary", "cold email", "press release"]),
+
+    "data-wrangling-profiler": dict(
+        title="Data Wrangling & Profiling", short="Data Profiling", cat="arch", icon="table",
+        tagline="Profile, clean and validate messy datasets with a stdlib CSV profiler.",
+        keywords=["data cleaning", "data profiling", "pandas", "CSV", "data quality"]),
+    "data-visualization-designer": dict(
+        title="Data Visualization Designer", short="Dataviz", cat="arch", icon="pie",
+        tagline="Honest, accessible charts, with a CSV-to-SVG chart generator.",
+        keywords=["data visualization", "chart design", "SVG chart", "dashboard", "color-blind safe"]),
+
+    "video-editing-ffmpeg": dict(
+        title="Video Editing with FFmpeg", short="Video Editing", cat="media", icon="film",
+        tagline="Cut, resize, caption, normalize and export video with a tested FFmpeg toolkit.",
+        keywords=["ffmpeg", "video editing", "subtitles", "vertical video", "compress video"]),
+    "video-script-storyboard": dict(
+        title="Video Script & Storyboard", short="Video Scripts", cat="media", icon="clapper",
+        tagline="Hooks, scripts, shot lists and storyboards for explainers and short-form.",
+        keywords=["video script", "storyboard", "shot list", "YouTube", "short-form video"]),
+    "motion-graphics-video-coder": dict(
+        title="Motion Graphics Video Coder", short="Motion Graphics", cat="media", icon="play",
+        tagline="Render HTML/Canvas animation to MP4 with a deterministic frame renderer.",
+        keywords=["motion graphics", "programmatic video", "Playwright", "HTML to video", "animated explainer"]),
+    "svg-graphics-designer": dict(
+        title="SVG Graphics Designer", short="SVG Graphics", cat="media", icon="pen",
+        tagline="Hand-craft icons, logos and illustrations as clean SVG, and export to PNG.",
+        keywords=["SVG", "icon design", "logo", "vector graphics", "illustration"]),
+    "brand-identity-designer": dict(
+        title="Brand Identity Designer", short="Brand Identity", cat="media", icon="palette",
+        tagline="Positioning, voice, color scales and a usable brand guideline.",
+        keywords=["brand identity", "color palette", "brand guidelines", "typography", "design tokens"]),
 }
 
 # Glyphs on a 24x24 grid, stroke-based. Each is SVG markup using currentColor.
@@ -160,4 +236,68 @@ GLYPHS = {
     "doc": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/><path d="m8 13 2-2 2 1.5 3-3"/>',
     "heart": '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/>',
+    "eye": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    "funnel": '<path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    "research": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v2"/><circle cx="16" cy="16" r="3.5"/><path d="m21 21-2.5-2.5"/>',
+    "scroll": '<path d="M8 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V4Z"/><path d="M8 4a3 3 0 0 0-3 3v1h3M12 9h4M12 13h4"/>',
+    "cap": '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+    "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+    "calculator": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h4M8 16h2M12 16h4"/>',
+    "presentation": '<path d="M3 4h18M5 4v11h14V4M12 15v5M8 20h8"/><path d="m8 11 3-3 2 2 3-3"/>',
+    "table": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+    "pie": '<path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/>',
+    "film": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    "clapper": '<path d="M4 9h16v11H4V9Z"/><path d="m4 9 2-5 4 1-1.5 4M10.5 5.5 14.5 6.5 13 9M16 6.8l4 1L19 11"/>',
+    "play": '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5v-7Z"/>',
+    "pen": '<path d="M12 2 5.5 13 12 20l6.5-7L12 2Z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 12.6V20M9 22h6"/>',
+    "palette": '<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 2-2.8H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+}
+
+
+# Bundled open-source plugins, vendored unmodified under third-party/<name>/ with their own LICENSE.
+# name -> dict(author, license, upstream, group, blurb, mcp)  (version/skill count are read from disk)
+# `upstream` is only given where the plugin's own manifest names a repository; otherwise `source` names the catalog.
+THIRD_PARTY = {
+    "superpowers": dict(author="Jesse Vincent", license="MIT", upstream="https://github.com/obra/superpowers", group="Engineering workflow",
+        blurb="TDD, systematic debugging, planning, code review, git worktrees and subagent-driven development.", mcp=False),
+    "frontend-design": dict(author="Anthropic", license="Apache-2.0", source="Anthropic plugin directory", group="Web & design",
+        blurb="Distinctive, production-grade frontend interfaces that avoid generic AI aesthetics.", mcp=False),
+    "design-skills": dict(author="Carlos Cuellar", license="MIT", upstream="https://cuellarfr.github.io/design-skills/", group="Web & design",
+        blurb="UX research, design systems, accessibility audit, critique, journey mapping, interaction design and UX writing.", mcp=False),
+    "modern-web-guidance": dict(author="Google Chrome", license="Apache-2.0", upstream="https://github.com/GoogleChrome/modern-web-guidance", group="Web & design",
+        blurb="Current web-platform best practices and Chrome Extension (Manifest V3) guidance.", mcp=False),
+    "seo-audit": dict(author="Sergey Skripko", license="MIT", upstream="https://github.com/grayskripko/marketing-skills/tree/main/plugins/seo-audit", group="Web & design",
+        blurb="Site, page and code-level SEO audits, fix plans and Search Console review.", mcp=False),
+    "skill-creator": dict(author="Anthropic", license="Apache-2.0", source="Anthropic plugin directory", group="Authoring",
+        blurb="Create, evaluate and iteratively improve Agent Skills.", mcp=False),
+    "humanizer": dict(author="blader", license="MIT", upstream="https://github.com/blader/humanizer", group="Writing",
+        blurb="Rewrite AI-sounding text so it reads like a person wrote it.", mcp=False),
+    "unslop": dict(author="Jean-Luc Winkler", license="MIT", upstream="https://github.com/jlwin/unslop_ai", group="Writing",
+        blurb="Writing guardrail against AI slop in English and German.", mcp=False),
+    "image-generation": dict(author="Ahmed Raza", license="MIT", upstream="https://github.com/ahmedraza28/image-generation-skill", group="Media",
+        blurb="Prompting best practices for any text-to-image model.", mcp=False),
+    "motion-reel": dict(author="Aries Spring", license="MIT", upstream="https://github.com/Aries-Spring/motion-reel", group="Media",
+        blurb="Product and showreel motion videos rendered from code.", mcp=False),
+    "watch-video": dict(author="Marcin Sufa", license="MIT", upstream="https://github.com/MarcinSufa/claude-watch-video", group="Media",
+        blurb="Let Claude watch a video (local file or URL) via frames and transcript.", mcp=False),
+    "data": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Data & research",
+        blurb="SQL, exploration, statistics, visualization, dashboards and validation.", mcp=True),
+    "bio-research": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Data & research",
+        blurb="Life-science research workflows: single-cell QC, Nextflow, scvi-tools, problem selection.", mcp=True),
+    "finance": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Financial statements, close management, reconciliation, variance and SOX testing.", mcp=True),
+    "marketing": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Campaign plans, content, email sequences, brand review and performance reports.", mcp=True),
+    "product-management": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Specs and PRDs, roadmaps, sprint planning, research synthesis and metrics review.", mcp=True),
+    "sales": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Account research, call prep, pipeline and forecast reviews, outreach and deal management.", mcp=True),
+    "legal": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Contract review, NDA triage, compliance checks and legal risk assessment (not legal advice).", mcp=True),
+    "productivity": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Task management and workplace memory.", mcp=True),
+    "pdf-viewer": dict(author="Anthropic", license="Apache-2.0", source="Anthropic knowledge-work-plugins catalog", group="Business",
+        blurb="Interactive PDF viewing, annotation, form filling and signing.", mcp=True),
 }

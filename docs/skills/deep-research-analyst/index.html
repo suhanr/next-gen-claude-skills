@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Research Analyst Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Multi-source research with source grading, citations and honest confidence. Free, open-source skill for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Deep Research Analyst Claude Skill | Next-Gen Skills"><meta property="og:description" content="Multi-source research with source grading, citations and honest confidence. Free, open-source skill for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 43 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Deep Research Analyst Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Multi-source research with source grading, citations and honest confidence. Free, open-source skill for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:820px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:normal;word-break:break-all;color:#ffd9cc;background:none!important;padding:0!important;line-height:1.5}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/#code","name":"Deep Research Analyst Claude Skill","description":"Conducts rigorous, source-grounded research and produces cited briefs, literature reviews, market and competitor scans, fact-checks and decision memos, with question decomposition, source quality grading, triangulation, bias checks and honest uncertainty. Use when the user asks to research a topic, investigate a claim, compare options, do a literature or market review, verify facts, find and summarize sources, write a research report, or answer a question that needs evidence from multiple sources.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/deep-research-analyst","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"deep research, literature review, source evaluation, fact checking, citations, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Deep Research Analyst","item":"https://suhanr.github.io/next-gen-claude-skills/skills/deep-research-analyst/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#bundled">Bundled</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#2DD4BF">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Deep Research Analyst</nav>
+<div class="skillhead"><img src="../../assets/icons/deep-research-analyst.svg" alt="Deep Research Analyst icon" width="84" height="84">
+<div><span class="tag">Research &amp; Education</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Deep Research Analyst <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Multi-source research with source grading, citations and honest confidence.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Conducts rigorous, source-grounded research and produces cited briefs, literature reviews, market and competitor scans, fact-checks and decision memos, with question decomposition, source quality grading, triangulation, bias checks and honest uncertainty. Use when the user asks to research a topic, investigate a claim, compare options, do a literature or market review, verify facts, find and summarize sources, write a research report, or answer a question that needs evidence from multiple sources.</p>
+<h2 id="install">Install</h2>
+<p><strong>One line (all 43 skills + bundled plugins):</strong></p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/suhanr/next-gen-claude-skills/main/install.sh | bash</code></pre>
+<p><strong>Or inside Claude Code (all 43 original skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh deep-research-analyst</code></pre>
+<p>Then ask Claude naturally, for example: <em>“deep research”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><p>Good research answers a <strong>specific question</strong> with <strong>evidence you can trace</strong>, states how confident it is, and says what it could not find. Never present a claim without a source, and never invent a citation.</p>
+<h2>Workflow</h2>
+<ol>
+<li><strong>Frame the question</strong>: restate it precisely, name the decision it supports, define scope (time, geography, population), and list what a good answer looks like. Ask only the questions whose answers change the research.</li>
+<li><strong>Decompose</strong> into sub-questions that can each be answered with evidence (definitions, facts, causes, comparisons, counter-evidence).</li>
+<li><strong>Plan the search</strong>: source types needed (primary data, peer-reviewed, official statistics, standards, filings, reputable journalism, expert commentary), keywords and synonyms, date range.</li>
+<li><strong>Search broadly, then deeply</strong>: run several queries per sub-question; read the actual page or paper, not just the snippet; follow citations backward to the primary source and forward to critiques.</li>
+<li><strong>Grade each source</strong> (<a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/deep-research-analyst/references/source-evaluation.md">references/source-evaluation.md</a>): authority, method, recency, independence, evidence for the claim. Prefer primary over secondary.</li>
+<li><strong>Triangulate</strong>: important claims need ≥ 2 independent sources. Actively search for disconfirming evidence and the strongest opposing view.</li>
+<li><strong>Synthesize</strong>: answer first, then evidence, then caveats. Distinguish fact, estimate, expert opinion and inference.</li>
+<li><strong>Verify</strong>: re-open the source for every number, quote and date in the final text. Check that links work and that each citation supports the sentence it is attached to.</li>
+<li><strong>Report</strong> in the format below, with a research log of what was searched and rejected.</li>
+</ol>
+<h2>Evidence standards</h2>
+<ul>
+<li><strong>Cite precisely</strong>: author/organization, title, date, URL (and page or section for long documents). Quote sparingly and exactly; paraphrase otherwise.</li>
+<li><strong>Dates matter</strong>: record publication and access date; flag fast-moving topics.</li>
+<li><strong>Numbers need context</strong>: unit, population, period, definition, and who measured it.</li>
+<li><strong>Confidence labels</strong>: High (multiple strong independent sources agree), Medium (limited or indirect evidence), Low (single source, weak method, or conflicting), Unknown (not found).</li>
+<li><strong>Separate correlation from causation</strong>; note study design (RCT, cohort, observational, survey, case study), sample size, effect size, conflicts of interest and funding.</li>
+<li><strong>Beware</strong> of circular reporting (many outlets citing one source), press-release science, preprints (not peer-reviewed), predatory journals, undisclosed sponsorship, AI-generated sites and outdated pages.</li>
+<li>If tools or access are limited (paywalls, no web), say so and mark conclusions accordingly.</li>
+</ul>
+<h2>Report format</h2>
+<pre><code class="language-markdown"># &lt;Question&gt;
+**Bottom line (2-4 sentences)** with confidence: High / Medium / Low
+## Key findings
+1. Finding: evidence [1][2]. Confidence: …
+## Evidence and analysis (by sub-question)
+## Disagreements and limitations
+## What I could not verify
+## Recommendation / next steps (if a decision is involved)
+## Sources
+[1] Author. Title. Publisher, date. URL (accessed YYYY-MM-DD)
+## Research log (queries, sources rejected and why)
+</code></pre>
+<h2>Specialized modes</h2>
+<ul>
+<li><strong>Literature review</strong>: define inclusion criteria, search multiple databases (PubMed, Google Scholar, Semantic Scholar, arXiv, SSRN as relevant), track a table of studies (design, sample, finding, limitations), then synthesize themes, gaps and contradictions. See <code>academic-writing-scholar</code> for formal writing.</li>
+<li><strong>Market / competitor scan</strong>: see <code>business-strategy-analyst</code>.</li>
+<li><strong>Fact-check</strong>: break the claim into verifiable parts, trace each to its origin, rate it (true, mostly true, misleading, false, unproven) with explanation.</li>
+<li><strong>Technical research</strong>: prefer official docs, specs and source code; test claims by running them; record versions.</li>
+<li><strong>Due diligence</strong>: separate verified facts from allegations; note legal and privacy limits; never research private individuals beyond the legitimate purpose.</li>
+</ul>
+<h2>Output to give the user</h2>
+<p>The report, the source list, a confidence summary, and open questions. Be upfront about gaps and limits. When uncertain, say "the evidence does not settle this" rather than guessing.</p>
+<h2>Pitfalls</h2>
+<ul>
+<li>Citing a source you did not open, or a URL you did not see.</li>
+<li>Confirmation bias: only searching for supporting evidence.</li>
+<li>Treating the first search result, a summary site or an AI-written page as authoritative.</li>
+<li>Mixing dates or units across sources without converting.</li>
+<li>Overstating certainty or burying caveats.</li>
+<li>Long reports that never answer the question.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/deep-research-analyst/references/source-evaluation.md">references/source-evaluation.md</a>: source grading rubric, claim-evidence table, search operators, and bias checklist.</li>
+</ul>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>deep research</span><span>literature review</span><span>source evaluation</span><span>fact checking</span><span>citations</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/deep-research-analyst/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/deep-research-analyst/references/source-evaluation.md">references/source-evaluation.md</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../academic-writing-scholar/">Academic Writing Scholar</a></li><li><a href="../curriculum-lesson-designer/">Curriculum &amp; Lesson Designer</a></li><li><a href="../learning-coach-tutor/">Learning Coach &amp; Tutor</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/deep-research-analyst">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v3.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>
