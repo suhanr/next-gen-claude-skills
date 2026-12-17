@@ -1,0 +1,34 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate every skill (name, description, links)
+        run: python3 skills/skill-author/scripts/validate_skill.py skills
+      - name: Manifests are valid JSON
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json >/dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
+      - name: Test helper scripts
+        run: |
+          pip install pyyaml
+          bash scripts/test_helpers.sh
+      - name: Rebuild site (no PNG) and SEO-check pages
+        run: |
+          pip install markdown
+          python3 scripts/build.py --no-png
+          python3 skills/seo-geo-specialist/scripts/seo_check.py docs/index.html
+          for f in docs/skills/*/index.html; do python3 skills/seo-geo-specialist/scripts/seo_check.py "$f" >/dev/null; done

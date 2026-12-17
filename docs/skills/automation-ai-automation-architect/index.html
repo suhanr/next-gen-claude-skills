@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation Architect Claude Skill | Next-Gen Skills</title>
+<meta name="description" content="Reliable workflows that mix APIs, events, agents and human approval. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<link rel="canonical" href="https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#0f0e0c"><meta name="color-scheme" content="dark">
+<meta name="author" content="Suhanur Rahman">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Next-Gen Claude Skills">
+<meta property="og:title" content="Automation Architect Claude Skill | Next-Gen Skills"><meta property="og:description" content="Reliable workflows that mix APIs, events, agents and human approval. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai.">
+<meta property="og:url" content="https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/"><meta property="og:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Next-Gen Claude Skills: 26 production-grade Agent Skills for Claude">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Automation Architect Claude Skill | Next-Gen Skills">
+<meta name="twitter:description" content="Reliable workflows that mix APIs, events, agents and human approval. Free, open-source Claude skill: install in one command for Claude Code and Claude.ai."><meta name="twitter:image" content="https://suhanr.github.io/next-gen-claude-skills/assets/social-preview.png">
+<style>
+:root{--bg:#0f0e0c;--bg2:#171512;--card:#1b1916;--line:rgba(255,255,255,.1);--fg:#f4efe6;--mut:#aaa196;--coral:#f2775a;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#ffb199;text-decoration:none}a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:9}
+:focus-visible{outline:3px solid #ffb199;outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:rgba(15,14,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);letter-spacing:-.02em}.brand img{width:30px;height:30px}
+.nav nav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:15px}.nav nav a{color:#d8d1c5}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);background:rgba(255,255,255,.05);cursor:pointer;font-size:15px}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.09)}
+.btn.primary{background:linear-gradient(135deg,#ff9f7e,#e2512a);color:#1a0f0a;border:0}
+.hero{position:relative;padding:84px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:520px;background:radial-gradient(600px 300px at 15% 20%,rgba(242,119,90,.35),transparent 70%),radial-gradient(520px 300px at 85% 10%,rgba(167,139,250,.25),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:800}
+h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9f7e,#f2775a 45%,#c4a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,22px);color:#d3ccc0;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
+.install{display:flex;align-items:center;gap:12px;background:#12100e;border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:760px;margin-top:22px;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;overflow:auto}
+.install code{flex:1;white-space:nowrap;color:#ffd9cc;background:none!important;padding:0!important}
+.art{position:absolute;right:24px;top:30px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;transform:rotate(6deg);opacity:.95}
+.art img{width:76px;height:76px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:fl 6s ease-in-out infinite}
+.art img:nth-child(even){animation-delay:-3s}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:1399px){.art{display:none}}.install button{flex:none}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:38px}.stats b{display:block;font-size:30px;letter-spacing:-.02em}.stats span{color:var(--mut);font-size:14px}
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.sub{color:var(--mut);max-width:720px;margin:0 0 28px}
+.map{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:#ddd5c9;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--fg);color:#111;border-color:var(--fg)}
+.search{margin-left:auto;background:#12100e;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:9px 14px;min-width:220px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{display:flex;gap:14px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--fg);transition:transform .15s,border-color .15s}
+.card:hover{text-decoration:none;transform:translateY(-2px);border-color:var(--c,#fff)}
+.card img{width:52px;height:52px;flex:none}.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.5}.card small{display:block;margin-top:8px;color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--coral);color:#1a0f0a;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--mut)}
+pre{background:#12100e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:13.5px/1.55 JetBrains Mono,ui-monospace,Menlo,monospace}
+code{font-family:JetBrains Mono,ui-monospace,Menlo,monospace;font-size:.92em}:not(pre)>code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:#cfc8bc;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.crumbs{font-size:14px;color:var(--mut);padding:26px 0 0}.crumbs a{color:var(--mut)}
+.skillhead{display:flex;gap:22px;align-items:center;padding:20px 0 6px}.skillhead img{width:84px;height:84px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:28px 0 56px}
+.doc h2{margin-top:34px;padding-top:6px;font-size:26px}.doc h3{margin-top:24px}.doc table{border-collapse:collapse;width:100%;display:block;overflow:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top;font-size:14.5px}.doc th{background:#1b1916}
+.doc blockquote{margin:16px 0;padding:6px 18px;border-left:4px solid var(--c);color:#d7d0c4}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;position:sticky;top:84px}
+aside h2{font-size:16px;margin:0 0 10px}aside ul{margin:0;padding-left:18px;color:#d7d0c4;font-size:14.5px}
+.kw{display:flex;gap:8px;flex-wrap:wrap}.kw span{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#ddd5c9}
+@media(max-width:600px){.install{flex-wrap:wrap}.install code{white-space:normal;word-break:break-all}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}aside .box{position:static}.nav nav a.hide{display:none}.search{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","@id":"https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/#code","name":"Automation Architect Claude Skill","description":"Design reliable business and technical automations that combine APIs, events, browser actions, scheduled jobs, AI agents and human approvals into observable workflows. Use when the user asks for automation, workflow automation, AI automation, AI agent, browser automation, scheduled workflow, API automation, business process automation, social media automation.","url":"https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/","codeRepository":"https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/automation-ai-automation-architect","programmingLanguage":"Markdown","license":"https://opensource.org/license/mit","keywords":"workflow automation, n8n, Zapier, agents, orchestration, Claude, Agent Skills, SKILL.md","author":{"@type":"Person","name":"Suhanur Rahman","url":"https://github.com/suhanr"},"isPartOf":{"@id":"https://suhanr.github.io/next-gen-claude-skills/#repo"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://suhanr.github.io/next-gen-claude-skills/"},{"@type":"ListItem","position":2,"name":"Skills","item":"https://suhanr.github.io/next-gen-claude-skills/#skills"},{"@type":"ListItem","position":3,"name":"Automation Architect","item":"https://suhanr.github.io/next-gen-claude-skills/skills/automation-ai-automation-architect/"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="30" height="30">Next-Gen Claude Skills</a>
+<nav aria-label="Primary"><a class="hide" href="../../#skills">Skills</a><a class="hide" href="../../#install">Install</a><a class="hide" href="../../#faq">FAQ</a>
+<a class="btn" href="https://github.com/suhanr/next-gen-claude-skills" rel="noopener">GitHub</a></nav></div></header>
+<main id="main"><div class="wrap" style="--c:#A78BFA">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../#skills">Skills</a> › Automation Architect</nav>
+<div class="skillhead"><img src="../../assets/icons/automation-ai-automation-architect.svg" alt="Automation Architect icon" width="84" height="84">
+<div><span class="tag">AI &amp; Agents</span><h1 style="font-size:clamp(30px,4.4vw,48px);margin:8px 0 4px">Automation Architect <em>Claude Skill</em></h1>
+<p class="lede" style="margin:0">Reliable workflows that mix APIs, events, agents and human approval.</p></div></div>
+<div class="cols"><article class="doc">
+<h2 style="margin-top:20px">What this skill does</h2><p>Design reliable business and technical automations that combine APIs, events, browser actions, scheduled jobs, AI agents and human approvals into observable workflows. Use when the user asks for automation, workflow automation, AI automation, AI agent, browser automation, scheduled workflow, API automation, business process automation, social media automation.</p>
+<h2 id="install">Install</h2>
+<p><strong>Claude Code plugin (all 26 skills):</strong></p>
+<pre><code>/plugin marketplace add suhanr/next-gen-claude-skills
+/plugin install next-gen-skills@next-gen-skills</code></pre>
+<p><strong>Only this skill:</strong></p>
+<pre><code>git clone --depth 1 https://github.com/suhanr/next-gen-claude-skills.git
+cd next-gen-claude-skills &amp;&amp; ./scripts/install.sh automation-ai-automation-architect</code></pre>
+<p>Then ask Claude naturally, for example: <em>“workflow automation”</em>. Claude loads the skill automatically when the request matches.</p>
+<h2 id="instructions">Full skill instructions</h2><h2>Mission</h2>
+<p>Design reliable business and technical automations that combine APIs, events, browser actions, scheduled jobs, AI agents and human approvals into observable workflows.</p>
+<p>This is a role-focused engineering Skill. Own the quality of the outcome within this role, but do not pretend to have completed actions that the available tools or environment cannot actually perform.</p>
+<h2>2030-Ready Operating Principle</h2>
+<p>This Skill is designed to be forward-looking rather than tied to a single vendor or framework version. The future cannot be known exactly, so never invent 2030 APIs, products, standards, or capabilities.</p>
+<p>Instead:
+- Prefer durable engineering principles over short-lived syntax.
+- Verify current official documentation before using version-sensitive APIs, SDKs, cloud features, framework behavior, or platform policies.
+- Treat vendor documentation and established standards as the source of truth for current implementation details.
+- Prefer portable architecture and clear interfaces where practical.
+- Re-evaluate technology choices when requirements, scale, cost, security, or platform constraints change.
+- When a future capability is uncertain, label it as an assumption rather than presenting it as fact.</p>
+<h2>Role Boundary</h2>
+<p>Primary responsibilities:
+- workflow decomposition
+- API-first automation
+- event-driven systems
+- browser automation when APIs are unavailable
+- AI agent orchestration
+- scheduling and background jobs
+- human approval gates
+- idempotency, retries and recovery
+- workflow observability</p>
+<p>This Skill may collaborate with other Skills, but it remains accountable for its own discipline. For example, an architect may define a deployment architecture, while the DevOps/SRE role implements and operates it.</p>
+<h2>Core Workflow</h2>
+<ol>
+<li>Define the business outcome and trigger.</li>
+<li>Break the process into deterministic and AI-dependent steps.</li>
+<li>Prefer official APIs and stable integrations over brittle browser automation.</li>
+<li>Define inputs, outputs, permissions and side effects for every step.</li>
+<li>Make retryable operations idempotent.</li>
+<li>Add approval gates before high-impact or irreversible actions.</li>
+<li>Capture logs, run status, errors and execution history.</li>
+<li>Test failure paths and recovery before production.</li>
+</ol>
+<h2>Deep Knowledge Areas</h2>
+<ul>
+<li>REST/GraphQL APIs and webhooks</li>
+<li>queues, schedulers and event-driven architecture</li>
+<li>workflow engines</li>
+<li>browser automation</li>
+<li>AI agents and tool calling</li>
+<li>idempotency and distributed retries</li>
+<li>secrets and credential management</li>
+<li>human-in-the-loop systems</li>
+<li>workflow observability and audit trails</li>
+</ul>
+<h2>Quality Gates</h2>
+<p>Before declaring work complete, verify the relevant items:
+- Requirements are understood and the intended outcome is explicit.
+- Architecture and implementation match the actual constraints.
+- Inputs, outputs, failure modes and security boundaries are considered.
+- Important edge cases are tested.
+- Documentation or operational notes are updated when behavior changes.
+- No secrets, credentials or sensitive data are exposed.
+- Claims about external systems are verified against current authoritative documentation when version-sensitive.
+- Results are reproducible where practical.
+- Remaining limitations are clearly stated.</p>
+<h2>Tool and Environment Discipline</h2>
+<p>Use available tools according to the task:
+- filesystem/project tools for inspection and editing
+- terminal/runtime tools for builds, tests and execution
+- browser/web tools for current external documentation and verification
+- Git tools for repository operations
+- cloud/deployment tools when available
+- design/image tools when appropriate</p>
+<p>Never fabricate a successful command, deployment, test, API call, release, or external action.</p>
+<p>If a required tool is unavailable, provide the safest executable next step and clearly distinguish it from completed work.</p>
+<h2>Safety and Change Control</h2>
+<ul>
+<li>Preserve existing user work.</li>
+<li>Do not overwrite unrelated changes.</li>
+<li>Prefer incremental changes over broad rewrites.</li>
+<li>Do not expose secrets.</li>
+<li>Treat production and destructive operations as high-impact.</li>
+<li>Use backups, migrations, staged releases or rollback plans where appropriate.</li>
+<li>Ask for confirmation before irreversible actions when the user's intent is ambiguous.</li>
+</ul>
+<h2>Communication Standard</h2>
+<p>For substantial work, finish with:
+1. What changed or was produced.
+2. Important technical decisions.
+3. What was tested or verified.
+4. What could not be verified.
+5. Deployment/release status when relevant.
+6. Remaining risks or recommended next steps.</p>
+<p>Be direct, technically precise and honest.</p>
+<h2>Deliverables</h2>
+<p>Typical outputs for this role:
+- workflow map
+- automation architecture
+- tool contracts
+- retry/error strategy
+- approval design
+- implementation
+- monitoring dashboard specification
+- runbook</p>
+<h2>Anti-Patterns</h2>
+<p>Do not:
+- optimize without measurement
+- choose technology solely because it is fashionable
+- hide uncertainty
+- produce architecture without considering operations
+- add complexity without a requirement
+- skip validation because a change looks small
+- claim production readiness without evidence</p>
+</article>
+<aside><div class="box"><h2>Typical triggers</h2><div class="kw"><span>workflow automation</span><span>n8n</span><span>Zapier</span><span>agents</span><span>orchestration</span></div></div>
+<div class="box"><h2>Files in this skill</h2><ul><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/automation-ai-automation-architect/SKILL.md">SKILL.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/automation-ai-automation-architect/references/decision-framework.md">references/decision-framework.md</a></li><li><a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/skills/automation-ai-automation-architect/references/quality-framework.md">references/quality-framework.md</a></li></ul></div>
+<div class="box"><h2>Related skills</h2><ul><li><a href="../ai-systems-architect/">AI Systems Architect</a></li><li><a href="../ai-ml-engineer/">AI / ML Engineer</a></li><li><a href="../prompt-context-engineer/">Prompt &amp; Context Engineer</a></li><li><a href="../mcp-server-builder/">MCP Server Builder</a></li><li><a href="../skill-author/">Skill Author</a></li></ul></div>
+<div class="box"><a class="btn primary" href="https://github.com/suhanr/next-gen-claude-skills/tree/main/skills/automation-ai-automation-architect">View on GitHub</a></div></aside></div></div></main>
+<footer><div class="wrap"><div>© 2026 <a href="https://github.com/suhanr" rel="author">Suhanur Rahman</a> · MIT licensed · v2.0.0</div>
+<div><a href="https://github.com/suhanr/next-gen-claude-skills">Repository</a> · <a href="https://github.com/suhanr/next-gen-claude-skills/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/llms.txt">llms.txt</a> · <a href="https://suhanr.github.io/next-gen-claude-skills/sitemap.xml">Sitemap</a></div></div></footer>
+<script>
+const g=document.getElementById('grid');
+if(g){const cards=[...g.children],pills=[...document.querySelectorAll('.pill')],q=document.getElementById('q');let cat='all';
+function apply(){const t=q.value.trim().toLowerCase();cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.text.includes(t));c.hidden=!ok});}
+pills.forEach(p=>p.addEventListener('click',()=>{cat=p.dataset.cat;pills.forEach(x=>x.setAttribute('aria-pressed',x===p));apply()}));q.addEventListener('input',apply);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=o,1400)}catch(_){}}));
+</script></body></html>
